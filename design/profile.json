@@ -1,0 +1,40 @@
+{
+  "accessibility_target": "WCAG_2_2_AA",
+  "constraints": {
+    "dark_mode_first": true,
+    "performance_budget": "fast_by_default",
+    "responsive_breakpoints": [
+      "mobile",
+      "tablet",
+      "desktop"
+    ]
+  },
+  "density": "airy",
+  "layout_archetype": "docs_plus_app",
+  "motion_budget": "subtle",
+  "notes_untrusted": "Inspiration: calm documentation tone + crisp dashboard.",
+  "preferences": {
+    "minimal_vs_expressive": -1,
+    "playful_vs_serious": -2,
+    "traditional_vs_modern": 2,
+    "utility_vs_delight": -1
+  },
+  "schema": "sdde.design_profile.v1",
+  "tone": "confident",
+  "accessibility": {
+    "wcag_version": "2.2",
+    "conformance_level": "AA",
+    "contrast": {
+      "text_min_ratio": 4.5,
+      "large_text_min_ratio": 3.0,
+      "ui_components_min_ratio": 3.0
+    },
+    "keyboard": {
+      "required": true
+    },
+    "focus": {
+      "visible": true,
+      "min_indicator_thickness_px": 2
+    }
+  }
+}

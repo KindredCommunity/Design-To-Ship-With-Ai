@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SDDE Workbench (Local)</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>SDDE Workbench (Local)</h1>
+    <p class="sub">A beginner-friendly UI that runs SDDE kernel tools and shows gate reports.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Workspace</h2>
+      <p>This Workbench operates on a workspace folder on disk.</p>
+
+      <div class="row">
+        <label for="workspace">Workspace path</label>
+        <input id="workspace" type="text" spellcheck="false" />
+      </div>
+
+      <div class="row actions">
+        <button id="useRepo">Use this repo</button>
+        <button id="pickExample">Use example workspace</button>
+      </div>
+
+      <div class="hint">
+        <strong>Tip:</strong> The default workspace is the repository folder you are running this from.
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Day‑0</h2>
+      <p>Bootstrap a new SDDE workspace in a new folder (no manual file edits).</p>
+
+      <div class="row">
+        <label for="projectName">Project name</label>
+        <input id="projectName" type="text" placeholder="My First SDDE Project" />
+      </div>
+
+      <div class="row">
+        <label for="projectDir">Create inside</label>
+        <input id="projectDir" type="text" spellcheck="false" />
+      </div>
+
+      <div class="row actions">
+        <button id="createProject">Create workspace (genesis.py)</button>
+      </div>
+      <pre id="genesisOut" class="log" aria-label="genesis output"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Run Gates</h2>
+      <p>These buttons execute kernel tools in the chosen workspace and write reports under <code>dist/</code>.</p>
+
+      <div class="row actions">
+        <button data-action="wizard">Run Wizard</button>
+        <button data-action="verify">Run Verify</button>
+        <button data-action="debug_bundle">Create Debug Bundle</button>
+      </div>
+
+      <pre id="runOut" class="log" aria-label="run output"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Reports</h2>
+      <p>Gate reports are JSON files produced in <code>dist/</code>. Select one to view.</p>
+
+      <div class="row actions">
+        <button id="refreshReports">Refresh list</button>
+        <button id="openDist">Open dist folder</button>
+      </div>
+
+      <div class="row">
+        <label for="reportSelect">Report</label>
+        <select id="reportSelect"></select>
+      </div>
+
+      <pre id="reportView" class="report" aria-label="report viewer"></pre>
+    </section>
+
+    <section class="card">
+      <h2>Troubleshooting</h2>
+      <ul>
+        <li>If a gate fails, read the report: it explains what was expected and what was found.</li>
+        <li>If the Workbench cannot run a tool, confirm Python 3 is installed and available as <code>python3</code>.</li>
+        <li>This UI is a shell: the truth is still in files and reports.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p class="muted">SDDE OS — local Workbench shell. No external dependencies.</p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

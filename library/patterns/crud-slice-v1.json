@@ -1,0 +1,24 @@
+{
+  "schema_version": "sdde.pattern.v1",
+  "id": "crud-slice-v1",
+  "name": "CRUD Slice v1 (one bounded vertical slice)",
+  "palettes": [
+    "Infrastructure/Data/Files",
+    "Collaboration & Work"
+  ],
+  "intent": "Ship one complete, testable vertical slice with explicit states.",
+  "constraints": [
+    "Define states (loading, empty, error, success).",
+    "Define data model + validation.",
+    "Include migration posture if persistence exists."
+  ],
+  "deliverables": [
+    "blueprint/slices/<slice_id>.sddl",
+    "design/flows.json (update)",
+    "ux/checklist.json (update)"
+  ],
+  "gates": [
+    "sdde_verify",
+    "phase_exit"
+  ]
+}

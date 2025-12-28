@@ -1,0 +1,22 @@
+{
+  "schema_version": "sdde.pattern.v1",
+  "id": "migration-posture-v1",
+  "name": "Migration Posture v1 (code disposable, data durable)",
+  "palettes": [
+    "Infrastructure/Data/Files",
+    "Governance/Rules & Policy"
+  ],
+  "intent": "Make data changes deliberate, reversible, and evidenced.",
+  "rules": [
+    "Every schema change has a forward plan and a rollback plan.",
+    "Migrations are ordered and idempotent.",
+    "Migrations emit evidence cards."
+  ],
+  "deliverables": [
+    "docs/migrations.md"
+  ],
+  "gates": [
+    "sdde_verify",
+    "migration_gate"
+  ]
+}

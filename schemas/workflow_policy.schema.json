@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sdde.workflow.policy.v1",
+  "title": "SDDE Workflow Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "min_workflows",
+    "required_workflow_ids",
+    "allowed_argv0",
+    "max_steps",
+    "max_argv_len",
+    "max_output_chars",
+    "allow_empty_tasks"
+  ],
+  "properties": {
+    "schema": {
+      "const": "sdde.workflow.policy.v1"
+    },
+    "min_workflows": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9999
+    },
+    "required_workflow_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      }
+    },
+    "allowed_argv0": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      }
+    },
+    "blocked_tokens": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+      }
+    },
+    "max_steps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "max_argv_len": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9999
+    },
+    "max_output_chars": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 500000
+    },
+    "allow_empty_tasks": {
+      "type": "boolean"
+    }
+  }
+}

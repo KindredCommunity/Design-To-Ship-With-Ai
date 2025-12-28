@@ -1,0 +1,66 @@
+{
+  "schema": "sdde.conformance.policy.v1",
+  "captured_at_utc": "2025-12-25T05:11:36Z",
+  "required_reports": [
+    {
+      "id": "contracts_manifest",
+      "path": "dist/contracts_manifest_report.json",
+      "runner": [
+        "{PY}",
+        "tools/sdde_contracts_manifest_gate.py",
+        "--root",
+        ".",
+        "--manifest",
+        "contracts/manifest.json",
+        "--policy",
+        "contracts/manifest.policy.json",
+        "--out-dir",
+        "dist",
+        "--strict"
+      ]
+    },
+    {
+      "id": "schema_lock",
+      "path": "dist/schema_lock_report.json",
+      "runner": [
+        "{PY}",
+        "tools/sdde_schema_lock_gate.py",
+        "--root",
+        ".",
+        "--out-dir",
+        "dist",
+        "--strict"
+      ]
+    },
+    {
+      "id": "interop_rules",
+      "path": "dist/interop_rules_report.json",
+      "runner": [
+        "{PY}",
+        "tools/sdde_interop_rules_gate.py",
+        "--root",
+        ".",
+        "--out-dir",
+        "dist",
+        "--strict"
+      ]
+    }
+  ],
+  "surface": {
+    "paths": [
+      "contracts/manifest.json",
+      "contracts/manifest.policy.json",
+      "contracts/milestones.json",
+      "conformance/policy.json",
+      "conformance/README.md",
+      "tools/sdde_verify.py",
+      "tools/sdde_conformance_gate.py"
+    ],
+    "globs": [
+      "contracts/*.schema.json",
+      "blueprint/*.schema.json",
+      "competition/policy.json"
+    ]
+  },
+  "notes": "Conformance is a fork-safety check. It validates Kernel integrity (contracts + gates) and emits a report comparable across forks."
+}

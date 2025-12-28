@@ -1,0 +1,45 @@
+{
+  "schema": "sdde.workflow.v1",
+  "id": "day0",
+  "title": "Day-0 verification stream (kernel)",
+  "created_at_utc": "2025-12-24T00:00:00Z",
+  "steps": [
+    {
+      "id": "compile_tools",
+      "argv": [
+        "py",
+        "-m",
+        "compileall",
+        "tools"
+      ],
+      "must_pass": true
+    },
+    {
+      "id": "verify_repo",
+      "argv": [
+        "python3",
+        "tools/sdde_verify.py",
+        "--repo",
+        ".",
+        "--out-dir",
+        "dist"
+      ],
+      "must_pass": true
+    }
+  ],
+  "outputs": [
+    "dist/verify_report.json",
+    "dist/contracts_manifest_report.json",
+    "dist/milestones_report.json",
+    "dist/schema_lock_report.json",
+    "dist/targets_report.json",
+    "dist/interop_rules_report.json",
+    "dist/workflow_substrate_report.json",
+    "dist/repo_atlas_report.json",
+    "dist/tradeoffs_profile_report.json",
+    "dist/design_plane_report.json",
+    "dist/experience_plane_report.json",
+    "dist/capstones_report.json",
+    "dist/golden_path_gate_report.json"
+  ]
+}

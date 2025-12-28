@@ -1,0 +1,25 @@
+{
+  "schema": "sdde.repo_atlas.policy.v1",
+  "max_age_days": 365,
+  "atlas_path": "dist/repo_atlas_fixture_atlas.json",
+  "allow_autoscan": false,
+  "scan": {
+    "prefer_git": false,
+    "include_untracked": true,
+    "ignore_path_prefixes": [
+      ".git/",
+      ".sdde/",
+      "__pycache__/",
+      ".venv/",
+      "dist/",
+      "_sdde_extracted/",
+      "node_modules/"
+    ],
+    "max_file_bytes": 1048576,
+    "max_files": 2000
+  },
+  "extra_repo_roots": [
+    "tests/fixtures/repos/repo_alpha",
+    "tests/fixtures/repos/repo_beta"
+  ]
+}

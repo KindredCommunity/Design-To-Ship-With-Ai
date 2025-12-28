@@ -1,0 +1,81 @@
+sddl_version: 1
+feature:
+  name: Brownfield Legacy Assimilation
+  intent: Assimilate an existing repository by inventorying artefacts, emitting a safe additive overlay, and producing reproducible evidence.
+palettes:
+  - Infrastructure/Data/Files
+  - Automation/Agents/Workflows
+  - Governance/Rules & Policy
+  - Collaboration & Work
+  - Reputation/Trust & Safety
+actors:
+  operator:
+    role: architect_operator
+  legacy_maintainer:
+    role: maintainer
+scenes:
+  inventory:
+    actors:
+      - operator
+    uses_data:
+      - repo_snapshot
+      - inventory_report
+  characterize:
+    actors:
+      - operator
+      - legacy_maintainer
+    uses_data:
+      - inventory_report
+      - characterization_checks
+  overlay:
+    actors:
+      - operator
+    uses_data:
+      - sdde_overlay
+      - overlay_patch
+  verify:
+    actors:
+      - operator
+    uses_data:
+      - verify_report
+      - capstones_report
+flows:
+  - id: brownfield_happy_path
+    actors:
+      - operator
+    uses_data:
+      - repo_snapshot
+      - inventory_report
+      - overlay_patch
+      - verify_report
+    scenes:
+      - inventory
+      - characterize
+      - overlay
+      - verify
+data:
+  repo_snapshot:
+    kind: filesystem_tree
+    sensitivity: internal
+  inventory_report:
+    kind: report_json
+  characterization_checks:
+    kind: checklist
+  sdde_overlay:
+    kind: folder
+  overlay_patch:
+    kind: unified_diff
+  verify_report:
+    kind: report_json
+  capstones_report:
+    kind: report_json
+policies:
+  additive_only:
+    rule: Migration is additive-only; never modify legacy source files in place.
+  offline_default:
+    rule: The capstone must run in AI_MODE=offline without network access.
+outputs:
+  artefacts:
+    - inventory_report
+    - overlay_patch
+    - verify_report

@@ -1,0 +1,66 @@
+{
+  "created_at_utc": "2025-12-23T00:00:00Z",
+  "id": "capstone_hello_support_queue",
+  "outputs": [
+    "capstones/hello_support_queue/feature.json",
+    "dist/sddl_compile_capstone_hello_support_queue.json",
+    "dist/verify_report.json",
+    "dist/capstones_report.json",
+    "dist/ship_bundles/hello_support_queue.zip"
+  ],
+  "schema": "sdde.workflow.v1",
+  "steps": [
+    {
+      "argv": [
+        "python3",
+        "tools/sddl_compile.py",
+        "capstones/hello_support_queue/feature.sddl",
+        "--strict",
+        "--write-report",
+        "dist/sddl_compile_capstone_hello_support_queue.json"
+      ],
+      "id": "compile_sddl",
+      "must_pass": true
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/sdde_verify.py",
+        "--repo",
+        ".",
+        "--out-dir",
+        "dist",
+        "--include-phase-exit"
+      ],
+      "id": "verify_repo",
+      "must_pass": true
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/sdde_capstones_gate.py",
+        "--root",
+        ".",
+        "--capstones",
+        "capstones",
+        "--out-dir",
+        "dist"
+      ],
+      "id": "capstones_gate",
+      "must_pass": true
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/ship_bundle.py",
+        "--root",
+        "capstones/hello_support_queue",
+        "--out",
+        "dist/ship_bundles/hello_support_queue.zip"
+      ],
+      "id": "ship_bundle",
+      "must_pass": true
+    }
+  ],
+  "title": "Capstone \u2014 Hello Support Queue"
+}

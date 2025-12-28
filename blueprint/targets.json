@@ -1,0 +1,102 @@
+{
+  "schema": "sdde.targets.v1",
+  "captured_at_utc": "2025-12-24T00:00:00Z",
+  "primary_surface": "web",
+  "reach_strategy": "single_target_first",
+  "surfaces": [
+    {
+      "id": "web",
+      "status": "now",
+      "platforms": {
+        "now": [
+          "browser"
+        ],
+        "later": [],
+        "not_needed": []
+      },
+      "distribution": [
+        "web_hosting"
+      ]
+    },
+    {
+      "id": "mobile",
+      "status": "later",
+      "platforms": {
+        "now": [],
+        "later": [
+          "android",
+          "ios"
+        ],
+        "not_needed": []
+      },
+      "distribution": [
+        "app_store"
+      ]
+    },
+    {
+      "id": "desktop",
+      "status": "later",
+      "platforms": {
+        "now": [],
+        "later": [
+          "windows",
+          "macos"
+        ],
+        "not_needed": [
+          "linux"
+        ]
+      },
+      "distribution": [
+        "desktop_installer"
+      ]
+    },
+    {
+      "id": "cli",
+      "status": "not_needed",
+      "platforms": {
+        "now": [],
+        "later": [],
+        "not_needed": [
+          "windows",
+          "macos",
+          "linux"
+        ]
+      },
+      "distribution": [
+        "package_manager"
+      ]
+    },
+    {
+      "id": "api",
+      "status": "later",
+      "platforms": {
+        "now": [],
+        "later": [
+          "linux"
+        ],
+        "not_needed": [
+          "windows",
+          "macos"
+        ]
+      },
+      "distribution": [
+        "container"
+      ]
+    },
+    {
+      "id": "dapp",
+      "status": "not_needed",
+      "platforms": {
+        "now": [],
+        "later": [],
+        "not_needed": [
+          "browser_wallet",
+          "mobile_wallet"
+        ]
+      },
+      "distribution": [
+        "chain_deploy"
+      ]
+    }
+  ]
+}

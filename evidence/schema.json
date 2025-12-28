@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "Optional human-friendly id (legacy).",
+      "pattern": "^EV-\\d+$"
+    },
+    "ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC timestamp in ISO 8601 form (recommended: Z-suffix)."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Legacy alias for ts."
+    },
+    "kind": {
+      "type": "string",
+      "description": "Event kind (for example: run_started, decision, calibration, gate_pass, gate_fail)."
+    },
+    "type": {
+      "type": "string",
+      "description": "Legacy alias for kind."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Human-readable one-line summary."
+    },
+    "run_id": {
+      "type": "string",
+      "description": "Opaque run identifier that groups related cards (for example: council run id)."
+    },
+    "meta": {
+      "type": "object",
+      "description": "Free-form JSON metadata for later audit and analysis.",
+      "additionalProperties": true
+    },
+    "verdict": {
+      "type": "string",
+      "description": "Optional gate verdict for the run or phase.",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "OVERRIDE"
+      ]
+    },
+    "artefacts": {
+      "type": "object",
+      "description": "Optional links to files, paths, or commit hashes.",
+      "additionalProperties": true
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "ts",
+        "kind",
+        "summary",
+        "run_id",
+        "meta"
+      ]
+    },
+    {
+      "required": [
+        "timestamp",
+        "type",
+        "summary",
+        "run_id",
+        "meta"
+      ]
+    }
+  ],
+  "additionalProperties": true
+}

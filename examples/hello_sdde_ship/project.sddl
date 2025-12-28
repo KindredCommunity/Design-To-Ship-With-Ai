@@ -1,0 +1,51 @@
+sddl_version: 1
+feature: hello_sdde_ship
+palettes:
+  - Communication & Social Surfaces
+  - Content & Media
+actors:
+  user:
+    label: User
+  system:
+    label: System
+data:
+  message:
+    type: string
+    owner_actor: user
+scenes:
+  start:
+    title: Start
+    actors:
+      - user
+    next: capture
+  capture:
+    title: Capture Message
+    actors:
+      - user
+    uses_data:
+      - message
+    next: confirm
+  confirm:
+    title: Confirm
+    actors:
+      - user
+      - system
+    uses_data:
+      - message
+flows:
+  - id: primary
+    scenes:
+      - start
+      - capture
+      - confirm
+policies:
+  intake:
+    no_free_text: true
+outputs:
+  wants:
+    - id: ship_bundle
+      description: Produce a deterministic ship bundle zip.
+      artifacts:
+        - dist/hello_sdde_ship_bundle.zip
+      flows:
+        - primary

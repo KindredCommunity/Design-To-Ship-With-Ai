@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SDDE Tradeoff Vectors (Interview Responses)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "captured_at_utc",
+    "policy_ref",
+    "preset",
+    "vectors"
+  ],
+  "properties": {
+    "schema": {
+      "const": "sdde.tradeoffs.interview.v1"
+    },
+    "captured_at_utc": {
+      "type": "string",
+      "minLength": 1
+    },
+    "policy_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "preset": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "tool": {
+      "type": "string"
+    },
+    "vectors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "responses"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "integrity",
+              "velocity",
+              "economics",
+              "ux",
+              "schema",
+              "observability",
+              "ecosystem"
+            ]
+          },
+          "responses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "question_id",
+                "direction",
+                "conviction"
+              ],
+              "properties": {
+                "question_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "direction": {
+                  "type": "string",
+                  "enum": [
+                    "plus",
+                    "minus"
+                  ]
+                },
+                "conviction": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

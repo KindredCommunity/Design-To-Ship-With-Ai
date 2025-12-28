@@ -1,0 +1,434 @@
+{
+  "schema": "sdde.tradeoffs.question_bank.v1",
+  "bank_id": "sdde.tradeoffs.questions.story.v1",
+  "captured_at_utc": "2025-12-24T00:00:00Z",
+  "vectors": [
+    {
+      "id": "integrity",
+      "items": [
+        {
+          "id": "integrity_01",
+          "scenario": "A core dependency is flaking. You can keep the system serving by allowing stale data for a short window, or you can block requests until the data is confirmed.",
+          "option_a": "Keep serving; reconcile later (allow temporary inconsistency).",
+          "option_b": "Stop the line; correctness before serving.",
+          "a_is": "minus"
+        },
+        {
+          "id": "integrity_02",
+          "scenario": "A bug report arrives: 0.1% of users may see an incorrect balance display, but no money moves incorrectly. The fix will require a downtime window.",
+          "option_a": "Deploy a workaround now; accept small display errors.",
+          "option_b": "Schedule downtime to guarantee correctness.",
+          "a_is": "minus"
+        },
+        {
+          "id": "integrity_03",
+          "scenario": "You can make writes fast by acknowledging them before they are fully durable, or you can acknowledge only after they are safely committed.",
+          "option_a": "Acknowledge early; recover later if needed.",
+          "option_b": "Acknowledge only after durable commit.",
+          "a_is": "minus"
+        },
+        {
+          "id": "integrity_04",
+          "scenario": "A user action triggers two downstream jobs. You can run them in parallel and accept occasional duplicates, or enforce strict ordering.",
+          "option_a": "Parallelize; de-duplicate later.",
+          "option_b": "Enforce strict ordering; no duplicates.",
+          "a_is": "minus"
+        },
+        {
+          "id": "integrity_05",
+          "scenario": "Under load, you can drop low-priority events to keep the system responsive, or you can keep everything and risk timeouts.",
+          "option_a": "Drop low-priority events; preserve uptime.",
+          "option_b": "Keep everything; preserve correctness.",
+          "a_is": "minus"
+        },
+        {
+          "id": "integrity_06",
+          "scenario": "A database schema change can be done in one big, clean migration with downtime, or in a safer rolling migration with temporary complexity.",
+          "option_a": "One clean migration; accept downtime.",
+          "option_b": "Rolling migration; accept temporary complexity.",
+          "a_is": "plus"
+        },
+        {
+          "id": "integrity_07",
+          "scenario": "You can serve cached results instantly and refresh in background, or compute fresh every time even if slower.",
+          "option_a": "Serve cached instantly; refresh later.",
+          "option_b": "Compute fresh every time; accept slower responses.",
+          "a_is": "minus"
+        },
+        {
+          "id": "integrity_08",
+          "scenario": "A payment callback arrives twice. You can design for idempotency and accept duplicates in input, or assume provider sends once and keep the code simpler.",
+          "option_a": "Design for duplicates (idempotent), even if more work.",
+          "option_b": "Assume once; keep it simpler.",
+          "a_is": "plus"
+        }
+      ]
+    },
+    {
+      "id": "velocity",
+      "items": [
+        {
+          "id": "velocity_01",
+          "scenario": "A feature is urgent. You can ship a narrow version today with known rough edges, or wait a week to ship a clean version.",
+          "option_a": "Ship today; learn fast.",
+          "option_b": "Wait; ship clean.",
+          "a_is": "plus"
+        },
+        {
+          "id": "velocity_02",
+          "scenario": "You must choose between adding automated tests now (slower today) or shipping without them (faster today).",
+          "option_a": "Ship without tests for speed.",
+          "option_b": "Add tests first for stability.",
+          "a_is": "plus"
+        },
+        {
+          "id": "velocity_03",
+          "scenario": "You can adopt a mature framework with conventions (faster onboarding) or build a bespoke stack (more control).",
+          "option_a": "Adopt conventions to move faster.",
+          "option_b": "Build bespoke for control.",
+          "a_is": "plus"
+        },
+        {
+          "id": "velocity_04",
+          "scenario": "A dependency has a new major version. You can upgrade now to avoid falling behind, or stay put until the ecosystem settles.",
+          "option_a": "Upgrade now; accept churn.",
+          "option_b": "Wait; avoid churn.",
+          "a_is": "plus"
+        },
+        {
+          "id": "velocity_05",
+          "scenario": "You can keep requirements flexible to keep moving, or freeze requirements to avoid rework.",
+          "option_a": "Keep flexible; iterate.",
+          "option_b": "Freeze; avoid rework.",
+          "a_is": "plus"
+        },
+        {
+          "id": "velocity_06",
+          "scenario": "A refactor would reduce future complexity but delays current delivery.",
+          "option_a": "Delay delivery; refactor now.",
+          "option_b": "Ship now; refactor later.",
+          "a_is": "minus"
+        },
+        {
+          "id": "velocity_07",
+          "scenario": "A customer requests a one-off customization. You can accept it to close the deal quickly, or refuse to protect the roadmap.",
+          "option_a": "Accept; move fast.",
+          "option_b": "Refuse; protect roadmap.",
+          "a_is": "plus"
+        },
+        {
+          "id": "velocity_08",
+          "scenario": "You can keep architecture simple now and accept future rewrites, or design for scale now and move slower.",
+          "option_a": "Keep simple now; accept rewrites.",
+          "option_b": "Design for scale now; move slower.",
+          "a_is": "plus"
+        }
+      ]
+    },
+    {
+      "id": "economics",
+      "items": [
+        {
+          "id": "economics_01",
+          "scenario": "Traffic is spiky. You can pay more for always-on capacity with predictable latency, or scale down aggressively to save money.",
+          "option_a": "Scale down / pay-per-use; accept variable latency.",
+          "option_b": "Provision capacity; pay for predictability.",
+          "a_is": "plus"
+        },
+        {
+          "id": "economics_02",
+          "scenario": "A background job can run on cheaper spot/preemptible compute with occasional interruption, or on dedicated compute that never interrupts.",
+          "option_a": "Use cheaper compute; retry on interruption.",
+          "option_b": "Use dedicated compute; no interruptions.",
+          "a_is": "plus"
+        },
+        {
+          "id": "economics_03",
+          "scenario": "You can compress and batch events to reduce cost, or send every event immediately for speed.",
+          "option_a": "Batch/compress to reduce cost.",
+          "option_b": "Send immediately for speed.",
+          "a_is": "plus"
+        },
+        {
+          "id": "economics_04",
+          "scenario": "A feature could be implemented with a managed API that charges per call, or with an always-on service you run yourself.",
+          "option_a": "Use per-call managed API; pay only when used.",
+          "option_b": "Run always-on service; pay for capacity.",
+          "a_is": "plus"
+        },
+        {
+          "id": "economics_05",
+          "scenario": "You can reduce cost by allowing eventual processing (queue) instead of synchronous processing, or keep everything synchronous for predictable response.",
+          "option_a": "Queue it; reduce cost and smooth load.",
+          "option_b": "Keep synchronous; predictable response.",
+          "a_is": "plus"
+        },
+        {
+          "id": "economics_06",
+          "scenario": "You can spend engineering time optimizing cloud spend now, or spend that time shipping features.",
+          "option_a": "Optimize spend now (reduce burn).",
+          "option_b": "Ship features now (accept higher burn).",
+          "a_is": "plus"
+        },
+        {
+          "id": "economics_07",
+          "scenario": "A database can be tuned for low cost (lower replicas, fewer indexes) or tuned for low latency (more replicas, more indexes).",
+          "option_a": "Tune for cost efficiency.",
+          "option_b": "Tune for low latency performance.",
+          "a_is": "plus"
+        },
+        {
+          "id": "economics_08",
+          "scenario": "You can accept a slower but cheaper storage tier, or pay for a faster tier to keep UI snappy.",
+          "option_a": "Choose cheaper tier; accept slowness.",
+          "option_b": "Choose faster tier; pay more.",
+          "a_is": "plus"
+        }
+      ]
+    },
+    {
+      "id": "ux",
+      "items": [
+        {
+          "id": "ux_01",
+          "scenario": "A user taps 'Save'. You can show success immediately and reconcile later, or wait until the server confirms before showing success.",
+          "option_a": "Show success immediately; reconcile later if needed.",
+          "option_b": "Wait for confirmation; fewer surprises.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ux_02",
+          "scenario": "You can provide many customization options (powerful) or provide a small set of clear defaults (simple).",
+          "option_a": "Offer rich customization.",
+          "option_b": "Offer clear defaults; fewer options.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ux_03",
+          "scenario": "An onboarding flow can be short and magical with assumptions, or longer with explicit confirmations.",
+          "option_a": "Short/magical; assume intent.",
+          "option_b": "Explicit confirmations; fewer surprises.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ux_04",
+          "scenario": "A dashboard can show rich, interactive charts, or a simple table with key numbers.",
+          "option_a": "Interactive charts and drilldowns.",
+          "option_b": "Simple table with key numbers.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ux_05",
+          "scenario": "You can auto-fill and predict user choices to reduce work, or require explicit selection to avoid mistakes.",
+          "option_a": "Predict/auto-fill; reduce effort.",
+          "option_b": "Require explicit selection; reduce mistakes.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ux_06",
+          "scenario": "Animations can make transitions feel polished, but they add complexity and edge cases.",
+          "option_a": "Use animations for polish.",
+          "option_b": "Avoid animations; keep it simple.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ux_07",
+          "scenario": "You can allow inline editing everywhere, or force edits through a dedicated 'Edit' screen.",
+          "option_a": "Inline edit; fewer steps.",
+          "option_b": "Dedicated edit screen; clearer states.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ux_08",
+          "scenario": "You can show detailed, friendly error explanations, or short generic errors that are consistent.",
+          "option_a": "Detailed friendly errors.",
+          "option_b": "Short consistent errors.",
+          "a_is": "plus"
+        }
+      ]
+    },
+    {
+      "id": "schema",
+      "items": [
+        {
+          "id": "schema_01",
+          "scenario": "A new field is needed. You can add it formally with a migration and version bump, or add it loosely and clean up later.",
+          "option_a": "Add with migration and version bump.",
+          "option_b": "Add loosely; clean up later.",
+          "a_is": "plus"
+        },
+        {
+          "id": "schema_02",
+          "scenario": "You can enforce strict validation at write time, or accept messy inputs and validate later.",
+          "option_a": "Strict validation at write time.",
+          "option_b": "Accept messy input; validate later.",
+          "a_is": "plus"
+        },
+        {
+          "id": "schema_03",
+          "scenario": "A breaking change is coming. You can run two versions side-by-side with explicit compatibility rules, or ship one version and migrate quickly.",
+          "option_a": "Run dual versions with explicit rules.",
+          "option_b": "Ship one version; migrate quickly.",
+          "a_is": "plus"
+        },
+        {
+          "id": "schema_04",
+          "scenario": "Your system evolves quickly. You can keep schemas explicit and stable, or allow arbitrary extensions so nothing is blocked.",
+          "option_a": "Keep schemas explicit; require deliberate changes.",
+          "option_b": "Allow extensions; unblock changes quickly.",
+          "a_is": "plus"
+        },
+        {
+          "id": "schema_05",
+          "scenario": "You can require every new feature to define its contracts and gates, or allow features to ship first and formalize later.",
+          "option_a": "Require contracts and gates first.",
+          "option_b": "Ship first; formalize later.",
+          "a_is": "plus"
+        },
+        {
+          "id": "schema_06",
+          "scenario": "You can force a single canonical vocabulary (closed set), or allow teams to invent new terms as they go.",
+          "option_a": "Canonical vocabulary.",
+          "option_b": "Invent new terms as needed.",
+          "a_is": "plus"
+        },
+        {
+          "id": "schema_07",
+          "scenario": "You can keep a strict changelog and migration ledger, or rely on informal notes.",
+          "option_a": "Strict changelog + migration ledger.",
+          "option_b": "Informal notes.",
+          "a_is": "plus"
+        },
+        {
+          "id": "schema_08",
+          "scenario": "A 'notes' field can accept arbitrary text, or it can be a structured checklist of options.",
+          "option_a": "Structured checklist.",
+          "option_b": "Free text notes.",
+          "a_is": "plus"
+        }
+      ]
+    },
+    {
+      "id": "observability",
+      "items": [
+        {
+          "id": "observability_01",
+          "scenario": "An incident happens. You can have detailed traces for every request (higher cost), or only error logs (lower cost).",
+          "option_a": "Detailed traces and metrics.",
+          "option_b": "Errors-only logging.",
+          "a_is": "plus"
+        },
+        {
+          "id": "observability_02",
+          "scenario": "You can instrument every feature as you build it, or add instrumentation only when something breaks.",
+          "option_a": "Instrument as you build.",
+          "option_b": "Add instrumentation later.",
+          "a_is": "plus"
+        },
+        {
+          "id": "observability_03",
+          "scenario": "You can keep long retention of logs for audits, or keep short retention to reduce cost and risk.",
+          "option_a": "Long retention for audits.",
+          "option_b": "Short retention to reduce overhead.",
+          "a_is": "plus"
+        },
+        {
+          "id": "observability_04",
+          "scenario": "You can capture user session replays to debug UX issues, or avoid replays to keep things minimal.",
+          "option_a": "Capture session replays.",
+          "option_b": "Avoid replays; keep minimal.",
+          "a_is": "plus"
+        },
+        {
+          "id": "observability_05",
+          "scenario": "You can alert on many leading indicators, or alert only on outages.",
+          "option_a": "Alert on leading indicators.",
+          "option_b": "Alert only on outages.",
+          "a_is": "plus"
+        },
+        {
+          "id": "observability_06",
+          "scenario": "You can use structured logs with rich fields, or simple text logs.",
+          "option_a": "Structured logs.",
+          "option_b": "Simple text logs.",
+          "a_is": "plus"
+        },
+        {
+          "id": "observability_07",
+          "scenario": "You can centralize telemetry in one tool, or keep it local to each component.",
+          "option_a": "Centralize telemetry.",
+          "option_b": "Keep local; minimal overhead.",
+          "a_is": "plus"
+        },
+        {
+          "id": "observability_08",
+          "scenario": "You can include a staging environment with full monitoring, or skip staging to reduce complexity.",
+          "option_a": "Full staging monitoring.",
+          "option_b": "Skip staging; reduce complexity.",
+          "a_is": "plus"
+        }
+      ]
+    },
+    {
+      "id": "ecosystem",
+      "items": [
+        {
+          "id": "ecosystem_01",
+          "scenario": "You need auth quickly. You can use a managed auth provider, or build and host auth yourself.",
+          "option_a": "Use managed provider; ship faster.",
+          "option_b": "Host it yourself; keep portability.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ecosystem_02",
+          "scenario": "Deployments can be done on a managed platform with opinions, or on your own infrastructure.",
+          "option_a": "Managed platform.",
+          "option_b": "Own infrastructure.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ecosystem_03",
+          "scenario": "You can rely on a vendor's best practices (and roadmap), or rely on your own expertise.",
+          "option_a": "Rely on vendor best practices.",
+          "option_b": "Rely on your own stack.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ecosystem_04",
+          "scenario": "A service offers a free tier that may change later. You can use it now, or avoid it for independence.",
+          "option_a": "Use it now; leverage free tier.",
+          "option_b": "Avoid; stay independent.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ecosystem_05",
+          "scenario": "You can integrate deeply with one provider for speed, or keep integrations shallow for portability.",
+          "option_a": "Integrate deeply for speed.",
+          "option_b": "Keep shallow for portability.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ecosystem_06",
+          "scenario": "You can use hosted monitoring and error tracking, or self-host equivalents.",
+          "option_a": "Hosted monitoring.",
+          "option_b": "Self-host monitoring.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ecosystem_07",
+          "scenario": "You can choose a proprietary database feature for convenience, or stick to portable features.",
+          "option_a": "Use proprietary convenience features.",
+          "option_b": "Stick to portable features.",
+          "a_is": "plus"
+        },
+        {
+          "id": "ecosystem_08",
+          "scenario": "You can accept vendor lock-in risk to ship a year sooner, or accept shipping slower to avoid lock-in.",
+          "option_a": "Ship sooner; accept lock-in risk.",
+          "option_b": "Ship slower; avoid lock-in.",
+          "a_is": "plus"
+        }
+      ]
+    }
+  ]
+}

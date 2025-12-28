@@ -1,0 +1,353 @@
+{
+  "meta": {
+    "allow_x": false,
+    "compiled_at_utc": "1970-01-01T00:00:00Z",
+    "compiler": "tools/sddl_compile.py",
+    "emit_primitives": true,
+    "source": "capstones/brownfield/feature.sddl",
+    "source_sha256": "dbaa67725ba9f41a2fa308b591c72f3476639e98b59e5d4569260809d770e265",
+    "strict": true
+  },
+  "primitives": [
+    {
+      "id": "actor:legacy_maintainer",
+      "kind": "actor",
+      "spec": {
+        "role": "maintainer"
+      }
+    },
+    {
+      "id": "actor:operator",
+      "kind": "actor",
+      "spec": {
+        "role": "architect_operator"
+      }
+    },
+    {
+      "id": "data_entity:capstones_report",
+      "kind": "data_entity",
+      "spec": {
+        "kind": "report_json"
+      }
+    },
+    {
+      "id": "data_entity:characterization_checks",
+      "kind": "data_entity",
+      "spec": {
+        "kind": "checklist"
+      }
+    },
+    {
+      "id": "data_entity:inventory_report",
+      "kind": "data_entity",
+      "spec": {
+        "kind": "report_json"
+      }
+    },
+    {
+      "id": "data_entity:overlay_patch",
+      "kind": "data_entity",
+      "spec": {
+        "kind": "unified_diff"
+      }
+    },
+    {
+      "id": "data_entity:repo_snapshot",
+      "kind": "data_entity",
+      "spec": {
+        "kind": "filesystem_tree",
+        "sensitivity": "internal"
+      }
+    },
+    {
+      "id": "data_entity:sdde_overlay",
+      "kind": "data_entity",
+      "spec": {
+        "kind": "folder"
+      }
+    },
+    {
+      "id": "data_entity:verify_report",
+      "kind": "data_entity",
+      "spec": {
+        "kind": "report_json"
+      }
+    },
+    {
+      "id": "flow:brownfield_happy_path",
+      "kind": "flow",
+      "refs": [
+        "actor:operator",
+        "data_entity:inventory_report",
+        "data_entity:overlay_patch",
+        "data_entity:repo_snapshot",
+        "data_entity:verify_report",
+        "scene:characterize",
+        "scene:inventory",
+        "scene:overlay",
+        "scene:verify"
+      ],
+      "spec": {
+        "actors": [
+          "operator"
+        ],
+        "id": "brownfield_happy_path",
+        "scenes": [
+          "inventory",
+          "characterize",
+          "overlay",
+          "verify"
+        ],
+        "uses_data": [
+          "repo_snapshot",
+          "inventory_report",
+          "overlay_patch",
+          "verify_report"
+        ]
+      }
+    },
+    {
+      "id": "palette:Automation/Agents/Workflows",
+      "kind": "palette",
+      "spec": {
+        "name": "Automation/Agents/Workflows"
+      }
+    },
+    {
+      "id": "palette:Collaboration & Work",
+      "kind": "palette",
+      "spec": {
+        "name": "Collaboration & Work"
+      }
+    },
+    {
+      "id": "palette:Governance/Rules & Policy",
+      "kind": "palette",
+      "spec": {
+        "name": "Governance/Rules & Policy"
+      }
+    },
+    {
+      "id": "palette:Infrastructure/Data/Files",
+      "kind": "palette",
+      "spec": {
+        "name": "Infrastructure/Data/Files"
+      }
+    },
+    {
+      "id": "palette:Reputation/Trust & Safety",
+      "kind": "palette",
+      "spec": {
+        "name": "Reputation/Trust & Safety"
+      }
+    },
+    {
+      "id": "policy:additive_only",
+      "kind": "policy",
+      "spec": {
+        "rule": "Migration is additive-only; never modify legacy source files in place."
+      }
+    },
+    {
+      "id": "policy:offline_default",
+      "kind": "policy",
+      "spec": {
+        "rule": "The capstone must run in AI_MODE=offline without network access."
+      }
+    },
+    {
+      "id": "scene:characterize",
+      "kind": "scene",
+      "refs": [
+        "actor:legacy_maintainer",
+        "actor:operator",
+        "data_entity:characterization_checks",
+        "data_entity:inventory_report"
+      ],
+      "spec": {
+        "actors": [
+          "operator",
+          "legacy_maintainer"
+        ],
+        "uses_data": [
+          "inventory_report",
+          "characterization_checks"
+        ]
+      }
+    },
+    {
+      "id": "scene:inventory",
+      "kind": "scene",
+      "refs": [
+        "actor:operator",
+        "data_entity:inventory_report",
+        "data_entity:repo_snapshot"
+      ],
+      "spec": {
+        "actors": [
+          "operator"
+        ],
+        "uses_data": [
+          "repo_snapshot",
+          "inventory_report"
+        ]
+      }
+    },
+    {
+      "id": "scene:overlay",
+      "kind": "scene",
+      "refs": [
+        "actor:operator",
+        "data_entity:overlay_patch",
+        "data_entity:sdde_overlay"
+      ],
+      "spec": {
+        "actors": [
+          "operator"
+        ],
+        "uses_data": [
+          "sdde_overlay",
+          "overlay_patch"
+        ]
+      }
+    },
+    {
+      "id": "scene:verify",
+      "kind": "scene",
+      "refs": [
+        "actor:operator",
+        "data_entity:capstones_report",
+        "data_entity:verify_report"
+      ],
+      "spec": {
+        "actors": [
+          "operator"
+        ],
+        "uses_data": [
+          "verify_report",
+          "capstones_report"
+        ]
+      }
+    }
+  ],
+  "sddl": {
+    "actors": {
+      "legacy_maintainer": {
+        "role": "maintainer"
+      },
+      "operator": {
+        "role": "architect_operator"
+      }
+    },
+    "data": {
+      "capstones_report": {
+        "kind": "report_json"
+      },
+      "characterization_checks": {
+        "kind": "checklist"
+      },
+      "inventory_report": {
+        "kind": "report_json"
+      },
+      "overlay_patch": {
+        "kind": "unified_diff"
+      },
+      "repo_snapshot": {
+        "kind": "filesystem_tree",
+        "sensitivity": "internal"
+      },
+      "sdde_overlay": {
+        "kind": "folder"
+      },
+      "verify_report": {
+        "kind": "report_json"
+      }
+    },
+    "feature": {
+      "intent": "Assimilate an existing repository by inventorying artefacts, emitting a safe additive overlay, and producing reproducible evidence.",
+      "name": "Brownfield Legacy Assimilation"
+    },
+    "flows": [
+      {
+        "actors": [
+          "operator"
+        ],
+        "id": "brownfield_happy_path",
+        "scenes": [
+          "inventory",
+          "characterize",
+          "overlay",
+          "verify"
+        ],
+        "uses_data": [
+          "repo_snapshot",
+          "inventory_report",
+          "overlay_patch",
+          "verify_report"
+        ]
+      }
+    ],
+    "outputs": {
+      "artefacts": [
+        "inventory_report",
+        "overlay_patch",
+        "verify_report"
+      ]
+    },
+    "palettes": [
+      "Infrastructure/Data/Files",
+      "Automation/Agents/Workflows",
+      "Governance/Rules & Policy",
+      "Collaboration & Work",
+      "Reputation/Trust & Safety"
+    ],
+    "policies": {
+      "additive_only": {
+        "rule": "Migration is additive-only; never modify legacy source files in place."
+      },
+      "offline_default": {
+        "rule": "The capstone must run in AI_MODE=offline without network access."
+      }
+    },
+    "scenes": {
+      "characterize": {
+        "actors": [
+          "operator",
+          "legacy_maintainer"
+        ],
+        "uses_data": [
+          "inventory_report",
+          "characterization_checks"
+        ]
+      },
+      "inventory": {
+        "actors": [
+          "operator"
+        ],
+        "uses_data": [
+          "repo_snapshot",
+          "inventory_report"
+        ]
+      },
+      "overlay": {
+        "actors": [
+          "operator"
+        ],
+        "uses_data": [
+          "sdde_overlay",
+          "overlay_patch"
+        ]
+      },
+      "verify": {
+        "actors": [
+          "operator"
+        ],
+        "uses_data": [
+          "verify_report",
+          "capstones_report"
+        ]
+      }
+    },
+    "sddl_version": 1
+  }
+}

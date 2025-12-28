@@ -1,0 +1,35 @@
+{
+  "schema": "sdde.intake.v1",
+  "project": {
+    "name": "Hello Support Queue",
+    "tagline": "A minimal deterministic support workflow with roles, policies, and auditable UX."
+  },
+  "modes": {
+    "ai_mode": "offline",
+    "expert_mode": false
+  },
+  "palettes": [
+    "Identity & Access",
+    "Communication & Social Surfaces",
+    "Collaboration & Work",
+    "Governance/Rules & Policy",
+    "Reputation/Trust & Safety",
+    "Infrastructure/Data/Files"
+  ],
+  "dials": {
+    "rigor_preset": "power",
+    "risk_tolerance": -1,
+    "data_sensitivity": "internal"
+  },
+  "policy_packs": [],
+  "pattern_selections": [],
+  "forbids": [],
+  "notes": {
+    "audience": "non-specialist builder",
+    "constraints": [
+      "stdlib-only",
+      "stack-neutral kernel",
+      "deterministic intake"
+    ]
+  }
+}

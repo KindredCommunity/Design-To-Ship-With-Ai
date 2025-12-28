@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sdde.repo_atlas.policy.v1",
+  "title": "SDDE Repo Atlas Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "max_age_days",
+    "atlas_path",
+    "allow_autoscan",
+    "scan",
+    "extra_repo_roots"
+  ],
+  "properties": {
+    "schema": {
+      "const": "sdde.repo_atlas.policy.v1"
+    },
+    "max_age_days": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 365
+    },
+    "atlas_path": {
+      "type": "string"
+    },
+    "allow_autoscan": {
+      "type": "boolean"
+    },
+    "scan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prefer_git",
+        "include_untracked",
+        "ignore_path_prefixes",
+        "max_file_bytes",
+        "max_files"
+      ],
+      "properties": {
+        "prefer_git": {
+          "type": "boolean"
+        },
+        "include_untracked": {
+          "type": "boolean"
+        },
+        "ignore_path_prefixes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "max_file_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_files": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "extra_repo_roots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

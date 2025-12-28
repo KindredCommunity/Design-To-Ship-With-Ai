@@ -1,0 +1,31 @@
+{
+  "schema": "sdde.intake.v1",
+  "project": {
+    "name": "Hello SDDE Enterprise",
+    "tagline": "A tiny seed project to prove the SDDE kernel."
+  },
+  "modes": {
+    "ai_mode": "offline",
+    "expert_mode": false
+  },
+  "palettes": [
+    "Infrastructure/Data/Files",
+    "Automation/Agents/Workflows",
+    "Governance/Rules & Policy"
+  ],
+  "dials": {
+    "rigor_preset": "quick",
+    "risk_tolerance": -1,
+    "data_sensitivity": "internal"
+  },
+  "policy_packs": [],
+  "pattern_selections": [],
+  "forbids": [
+    "ship_without_gates",
+    "ungoverned_ai_changes"
+  ],
+  "notes": {
+    "label": "seed",
+    "non_normative": "This is a seed intake. Run the Wizard to tailor it deterministically."
+  }
+}

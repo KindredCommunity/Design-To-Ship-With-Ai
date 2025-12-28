@@ -1,0 +1,24 @@
+{
+  "schema": "sdde.experience_policies.v1",
+  "version": "v1",
+  "captured_at_utc": "2025-12-25T00:00:00Z",
+  "iteration": {
+    "cadence": "weekly",
+    "train": "main"
+  },
+  "release_stop_conditions": [
+    "Any required gate is failing.",
+    "Any manifest-required printed repo artefact is missing.",
+    "Interop rule-source contracts fail validation.",
+    "Capstones gate fails."
+  ],
+  "definition_of_done": [
+    "verify report exists and has status=pass",
+    "no required_paths missing",
+    "gate suite produces deterministic reports"
+  ],
+  "notes": [
+    "This is a policy contract: it governs when we stop, when we ship, and what 'done' means.",
+    "Release-grade runs should set gates to strict mode where available."
+  ]
+}

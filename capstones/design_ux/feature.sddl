@@ -1,0 +1,57 @@
+sddl_version: 1
+feature:
+  name: Design + UX Capstone
+  intent: Prove Experience → Design → Interop end-to-end with contracts and gate reports.
+palettes:
+  - Identity & Access
+  - Communication & Social Surfaces
+  - Collaboration & Work
+  - Governance/Rules & Policy
+  - Reputation/Trust & Safety
+  - Infrastructure/Data/Files
+  - Connection/Integration
+  - Content & Media
+actors:
+  customer:
+    role: end_user
+  support_agent:
+    role: agent
+  operator:
+    role: architect_operator
+scenes:
+  - id: submit_request
+    goal: Customer submits a support request from a public-facing surface.
+  - id: triage_and_reply
+    goal: Support agent triages and replies from an operator surface.
+  - id: publish_evidence
+    goal: Operator publishes the gate reports as public claims for this release.
+flows:
+  - id: experience_design_interop_chain
+    steps:
+      - declare_experience
+      - declare_design
+      - declare_interop
+      - verify
+      - package
+data:
+  contracts:
+    experience_plane:
+      path: experience/
+      note: Journey, metrics, and support posture live here.
+    design_plane:
+      path: design/
+      note: Tokens, layout inventory, and brand rules live here.
+    interop:
+      path: interop/
+      note: Rule sources and import logs live here.
+policies:
+  boundedness:
+    note: This capstone measures outcomes by contracts + reports, not by subjective aesthetics.
+outputs:
+  artefacts:
+    - dist/verify_report.json
+    - dist/design_plane_report.json
+    - dist/experience_plane_report.json
+    - dist/interop_rules_report.json
+    - dist/capstones_report.json
+    - dist/ship_bundles/design_ux.zip

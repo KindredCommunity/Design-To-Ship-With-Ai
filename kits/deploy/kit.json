@@ -1,0 +1,13 @@
+{
+  "schema": "sdde.kit.v1",
+  "id": "kit.deploy",
+  "version": "0.1.0",
+  "description": "Deployment playbooks and provider options mapped from contracts/deploy.plan.json. Kernel-neutral; documentation-first.",
+  "provides": [
+    "deploy.playbooks"
+  ],
+  "requires": [],
+  "entrypoints": {
+    "docs": "kits/deploy/README.md"
+  }
+}

@@ -1,0 +1,404 @@
+{
+  "schema": "sdde.layout_inventory.v1",
+  "captured_at_utc": "2025-12-25T00:00:00Z",
+  "palettes": [
+    "communication_social_surfaces",
+    "collaboration_work",
+    "governance_rules_policy",
+    "reputation_trust_safety",
+    "infrastructure_data_files",
+    "content_media"
+  ],
+  "surfaces": [
+    {
+      "id": "home",
+      "type": "page",
+      "name": "Home",
+      "routes": [
+        "/"
+      ],
+      "primary_purpose": "Orient the user and offer the next obvious action.",
+      "primary_actions": [
+        "browse",
+        "search"
+      ],
+      "components": [
+        "nav.primary",
+        "card.hero",
+        "button.primary"
+      ],
+      "content_blocks": [
+        "microcopy.hero_title",
+        "microcopy.hero_cta"
+      ],
+      "a11y_notes": [
+        "Keyboard focus order is logical and matches visual order.",
+        "Hero CTA is reachable without trapping focus."
+      ]
+    },
+    {
+      "id": "support_request",
+      "type": "page",
+      "name": "Support Request",
+      "routes": [
+        "/support"
+      ],
+      "primary_purpose": "Collect a support request from a public-facing surface with minimal friction and clear error handling.",
+      "primary_actions": [
+        "submit_request"
+      ],
+      "components": [
+        "nav.primary",
+        "form.support_request",
+        "input.email",
+        "input.subject",
+        "select.category",
+        "textarea.message",
+        "button.submit",
+        "alert.inline_error",
+        "toast.notice"
+      ],
+      "content_blocks": [
+        "microcopy.support.title",
+        "microcopy.support.intro",
+        "microcopy.support.submit"
+      ],
+      "a11y_notes": [
+        "Every input has a persistent label; do not rely on placeholder-only labeling.",
+        "Errors are linked to fields (aria-describedby) and announced (aria-live) without moving focus unexpectedly.",
+        "The submit action is reachable and usable with keyboard only."
+      ]
+    },
+    {
+      "id": "support_queue",
+      "type": "page",
+      "name": "Support Queue",
+      "routes": [
+        "/ops/support"
+      ],
+      "primary_purpose": "Let an operator triage incoming requests and open a ticket detail view.",
+      "primary_actions": [
+        "filter",
+        "open_ticket"
+      ],
+      "components": [
+        "nav.primary",
+        "chip.filter",
+        "table.support_queue",
+        "badge.status",
+        "link.ticket"
+      ],
+      "content_blocks": [
+        "microcopy.queue.title",
+        "microcopy.queue.empty"
+      ],
+      "a11y_notes": [
+        "Table headers use <th> and are associated with cells.",
+        "Filter controls are reachable by keyboard and have clear focus styles.",
+        "Status is conveyed by text in addition to color."
+      ]
+    },
+    {
+      "id": "support_ticket",
+      "type": "page",
+      "name": "Support Ticket",
+      "routes": [
+        "/ops/support/:ticket_id"
+      ],
+      "primary_purpose": "Let a support agent review a request, see activity, and write a reply.",
+      "primary_actions": [
+        "reply",
+        "close_ticket"
+      ],
+      "components": [
+        "nav.primary",
+        "badge.status",
+        "panel.ticket_detail",
+        "list.ticket_activity",
+        "textarea.reply",
+        "button.send",
+        "alert.inline_error",
+        "toast.notice"
+      ],
+      "content_blocks": [
+        "microcopy.ticket.title",
+        "microcopy.ticket.reply_label",
+        "microcopy.ticket.send"
+      ],
+      "a11y_notes": [
+        "Activity list uses semantic list markup and supports screen reader navigation.",
+        "Reply textarea supports multi-line input and is not blocked by aggressive validation.",
+        "Send action has an explicit disabled state while submitting."
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "nav.primary",
+      "kind": "navigation",
+      "interactive": true,
+      "apg_pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/",
+      "required_states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled"
+      ],
+      "keyboard_notes": "Arrow keys traverse; Enter activates; Esc closes menus.",
+      "aria_notes": "Use roles/aria-current for active location; follow APG keyboard model."
+    },
+    {
+      "id": "button.primary",
+      "kind": "button",
+      "interactive": true,
+      "apg_pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+      "required_states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ],
+      "keyboard_notes": "Enter/Space activates; focus ring visible.",
+      "aria_notes": "Prefer native <button>; only use role=button when necessary."
+    },
+    {
+      "id": "card.hero",
+      "kind": "container",
+      "interactive": false,
+      "apg_pattern": null,
+      "required_states": [
+        "default"
+      ],
+      "keyboard_notes": "",
+      "aria_notes": "Landmark roles and headings support navigation."
+    },
+    {
+      "id": "alert.inline_error",
+      "kind": "alert",
+      "interactive": false,
+      "apg_pattern": null,
+      "required_states": [
+        "default",
+        "error"
+      ],
+      "keyboard_notes": "",
+      "aria_notes": "Use role=alert for form-level errors; do not steal focus unless user requests."
+    },
+    {
+      "id": "badge.status",
+      "kind": "badge",
+      "interactive": false,
+      "apg_pattern": null,
+      "required_states": [
+        "default"
+      ],
+      "keyboard_notes": "",
+      "aria_notes": "Do not rely on color alone; include text (e.g., 'Open', 'Waiting', 'Closed')."
+    },
+    {
+      "id": "button.send",
+      "kind": "button",
+      "interactive": true,
+      "apg_pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+      "required_states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ],
+      "keyboard_notes": "Enter/Space activates; disabled while sending.",
+      "aria_notes": "Announce send success via toast or inline confirmation without navigation jumps."
+    },
+    {
+      "id": "button.submit",
+      "kind": "button",
+      "interactive": true,
+      "apg_pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+      "required_states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "loading"
+      ],
+      "keyboard_notes": "Enter/Space activates; disabled while submitting.",
+      "aria_notes": "Use type=submit within form; convey loading with aria-busy on form region."
+    },
+    {
+      "id": "chip.filter",
+      "kind": "chip",
+      "interactive": true,
+      "apg_pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/button/",
+      "required_states": [
+        "default",
+        "hover",
+        "focus",
+        "active",
+        "disabled",
+        "selected"
+      ],
+      "keyboard_notes": "Space/Enter toggles; arrow navigation optional if grouped.",
+      "aria_notes": "Expose pressed/selected state via aria-pressed or aria-checked depending on semantics."
+    },
+    {
+      "id": "form.support_request",
+      "kind": "form",
+      "interactive": false,
+      "apg_pattern": null,
+      "required_states": [
+        "default"
+      ],
+      "keyboard_notes": "Tab order follows visual order; no focus traps.",
+      "aria_notes": "Use <form> with fieldset/legend when grouping related inputs."
+    },
+    {
+      "id": "input.email",
+      "kind": "input",
+      "interactive": true,
+      "apg_pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/textbox/",
+      "required_states": [
+        "default",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "keyboard_notes": "Standard text input; supports autocomplete when appropriate.",
+      "aria_notes": "Use type=email with explicit label; errors announced via aria-describedby."
+    },
+    {
+      "id": "input.subject",
+      "kind": "input",
+      "interactive": true,
+      "apg_pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/textbox/",
+      "required_states": [
+        "default",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "keyboard_notes": "Standard text input; keep label visible.",
+      "aria_notes": "Avoid placeholder-only labeling; ensure programmatic label association."
+    },
+    {
+      "id": "link.ticket",
+      "kind": "link",
+      "interactive": true,
+      "apg_pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/link/",
+      "required_states": [
+        "default",
+        "hover",
+        "focus",
+        "visited",
+        "disabled"
+      ],
+      "keyboard_notes": "Enter activates; keep focus visible.",
+      "aria_notes": "Links must have descriptive text; avoid 'Click here'."
+    },
+    {
+      "id": "list.ticket_activity",
+      "kind": "list",
+      "interactive": false,
+      "apg_pattern": null,
+      "required_states": [
+        "default",
+        "empty"
+      ],
+      "keyboard_notes": "",
+      "aria_notes": "Use <ol>/<ul> with list items; timestamps use <time> when possible."
+    },
+    {
+      "id": "panel.ticket_detail",
+      "kind": "panel",
+      "interactive": false,
+      "apg_pattern": null,
+      "required_states": [
+        "default",
+        "loading",
+        "error"
+      ],
+      "keyboard_notes": "",
+      "aria_notes": "Use headings and landmarks so assistive tech can jump to key sections."
+    },
+    {
+      "id": "select.category",
+      "kind": "select",
+      "interactive": true,
+      "apg_pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+      "required_states": [
+        "default",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "keyboard_notes": "Arrow keys navigate options; escape closes dropdown if custom.",
+      "aria_notes": "Prefer native <select>; only implement combobox pattern when necessary."
+    },
+    {
+      "id": "table.support_queue",
+      "kind": "table",
+      "interactive": false,
+      "apg_pattern": null,
+      "required_states": [
+        "default",
+        "empty",
+        "loading",
+        "error"
+      ],
+      "keyboard_notes": "",
+      "aria_notes": "Use semantic table markup; provide captions or headings for context."
+    },
+    {
+      "id": "textarea.message",
+      "kind": "textarea",
+      "interactive": true,
+      "apg_pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/textbox/",
+      "required_states": [
+        "default",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "keyboard_notes": "Supports multi-line input and standard shortcuts.",
+      "aria_notes": "Provide label and helpful description; avoid auto-resize that jumps focus."
+    },
+    {
+      "id": "textarea.reply",
+      "kind": "textarea",
+      "interactive": true,
+      "apg_pattern": "https://www.w3.org/WAI/ARIA/apg/patterns/textbox/",
+      "required_states": [
+        "default",
+        "focus",
+        "error",
+        "disabled"
+      ],
+      "keyboard_notes": "Supports multi-line reply; keep send action adjacent.",
+      "aria_notes": "Label as 'Reply'; provide guidance on expected response time if relevant."
+    },
+    {
+      "id": "toast.notice",
+      "kind": "toast",
+      "interactive": false,
+      "apg_pattern": null,
+      "required_states": [
+        "default",
+        "success",
+        "error"
+      ],
+      "keyboard_notes": "",
+      "aria_notes": "Announcements should respect prefers-reduced-motion and not trap focus."
+    }
+  ],
+  "review": {
+    "reviewed": false,
+    "reviewed_by": "",
+    "reviewed_at_utc": null,
+    "notes": "Set reviewed=true once your team has validated the inventory against the capstone scenario routes and content."
+  }
+}

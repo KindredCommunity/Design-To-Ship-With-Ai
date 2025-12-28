@@ -1,0 +1,358 @@
+{
+  "meta": {
+    "source": "capstones/hello_support_queue/feature.sddl",
+    "source_sha256": "9f7094a3a31ae39fb21a7cb2f1ab63c90afff894a04394095994fbd439f3a6e6",
+    "compiled_at_utc": "1970-01-01T00:00:00Z",
+    "compiler": "tools/sddl_compile.py",
+    "strict": true,
+    "allow_x": false,
+    "emit_primitives": true
+  },
+  "sddl": {
+    "sddl_version": 1,
+    "feature": {
+      "name": "Hello Support Queue",
+      "intent": "Deterministic support ticketing flow with roles, policies, and auditable UX artefacts."
+    },
+    "palettes": [
+      "Identity & Access",
+      "Communication & Social Surfaces",
+      "Collaboration & Work",
+      "Governance/Rules & Policy",
+      "Reputation/Trust & Safety",
+      "Infrastructure/Data/Files"
+    ],
+    "actors": {
+      "end_user": {
+        "role": "requester"
+      },
+      "support_agent": {
+        "role": "agent"
+      },
+      "admin": {
+        "role": "admin"
+      }
+    },
+    "data": {
+      "ticket": {
+        "fields": [
+          "id",
+          "subject",
+          "body",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "owners": [
+          "end_user"
+        ],
+        "readers": [
+          "end_user",
+          "support_agent",
+          "admin"
+        ],
+        "writers": [
+          "end_user",
+          "support_agent",
+          "admin"
+        ]
+      }
+    },
+    "policies": {
+      "access_control": {
+        "note": "Only authenticated actors may view or modify tickets; admin may audit.",
+        "actors": [
+          "end_user",
+          "support_agent",
+          "admin"
+        ],
+        "uses_data": [
+          "ticket"
+        ]
+      },
+      "moderation": {
+        "note": "User content may be moderated; log actions for review.",
+        "actors": [
+          "support_agent",
+          "admin"
+        ],
+        "uses_data": [
+          "ticket"
+        ]
+      }
+    },
+    "scenes": {
+      "submit_ticket": {
+        "entry": true,
+        "actors": [
+          "end_user"
+        ],
+        "uses_data": [
+          "ticket"
+        ],
+        "next": "triage"
+      },
+      "triage": {
+        "actors": [
+          "support_agent"
+        ],
+        "uses_data": [
+          "ticket"
+        ],
+        "next": "resolve"
+      },
+      "resolve": {
+        "actors": [
+          "support_agent",
+          "admin"
+        ],
+        "uses_data": [
+          "ticket"
+        ]
+      }
+    },
+    "flows": [
+      {
+        "id": "happy_path",
+        "actors": [
+          "end_user",
+          "support_agent"
+        ],
+        "uses_data": [
+          "ticket"
+        ],
+        "scenes": [
+          "submit_ticket",
+          "triage",
+          "resolve"
+        ]
+      }
+    ],
+    "outputs": {
+      "artefacts": [
+        "requirements_ir",
+        "journey_map",
+        "ui_sitemap"
+      ]
+    }
+  },
+  "primitives": [
+    {
+      "kind": "actor",
+      "id": "actor:admin",
+      "spec": {
+        "role": "admin"
+      }
+    },
+    {
+      "kind": "actor",
+      "id": "actor:end_user",
+      "spec": {
+        "role": "requester"
+      }
+    },
+    {
+      "kind": "actor",
+      "id": "actor:support_agent",
+      "spec": {
+        "role": "agent"
+      }
+    },
+    {
+      "kind": "data_entity",
+      "id": "data_entity:ticket",
+      "spec": {
+        "fields": [
+          "id",
+          "subject",
+          "body",
+          "status",
+          "created_at",
+          "updated_at"
+        ],
+        "owners": [
+          "end_user"
+        ],
+        "readers": [
+          "end_user",
+          "support_agent",
+          "admin"
+        ],
+        "writers": [
+          "end_user",
+          "support_agent",
+          "admin"
+        ]
+      },
+      "refs": [
+        "actor:admin",
+        "actor:end_user",
+        "actor:support_agent"
+      ]
+    },
+    {
+      "kind": "flow",
+      "id": "flow:happy_path",
+      "spec": {
+        "id": "happy_path",
+        "actors": [
+          "end_user",
+          "support_agent"
+        ],
+        "uses_data": [
+          "ticket"
+        ],
+        "scenes": [
+          "submit_ticket",
+          "triage",
+          "resolve"
+        ]
+      },
+      "refs": [
+        "actor:end_user",
+        "actor:support_agent",
+        "data_entity:ticket",
+        "scene:resolve",
+        "scene:submit_ticket",
+        "scene:triage"
+      ]
+    },
+    {
+      "kind": "palette",
+      "id": "palette:Collaboration & Work",
+      "spec": {
+        "name": "Collaboration & Work"
+      }
+    },
+    {
+      "kind": "palette",
+      "id": "palette:Communication & Social Surfaces",
+      "spec": {
+        "name": "Communication & Social Surfaces"
+      }
+    },
+    {
+      "kind": "palette",
+      "id": "palette:Governance/Rules & Policy",
+      "spec": {
+        "name": "Governance/Rules & Policy"
+      }
+    },
+    {
+      "kind": "palette",
+      "id": "palette:Identity & Access",
+      "spec": {
+        "name": "Identity & Access"
+      }
+    },
+    {
+      "kind": "palette",
+      "id": "palette:Infrastructure/Data/Files",
+      "spec": {
+        "name": "Infrastructure/Data/Files"
+      }
+    },
+    {
+      "kind": "palette",
+      "id": "palette:Reputation/Trust & Safety",
+      "spec": {
+        "name": "Reputation/Trust & Safety"
+      }
+    },
+    {
+      "kind": "policy",
+      "id": "policy:access_control",
+      "spec": {
+        "note": "Only authenticated actors may view or modify tickets; admin may audit.",
+        "actors": [
+          "end_user",
+          "support_agent",
+          "admin"
+        ],
+        "uses_data": [
+          "ticket"
+        ]
+      },
+      "refs": [
+        "actor:admin",
+        "actor:end_user",
+        "actor:support_agent",
+        "data_entity:ticket"
+      ]
+    },
+    {
+      "kind": "policy",
+      "id": "policy:moderation",
+      "spec": {
+        "note": "User content may be moderated; log actions for review.",
+        "actors": [
+          "support_agent",
+          "admin"
+        ],
+        "uses_data": [
+          "ticket"
+        ]
+      },
+      "refs": [
+        "actor:admin",
+        "actor:support_agent",
+        "data_entity:ticket"
+      ]
+    },
+    {
+      "kind": "scene",
+      "id": "scene:resolve",
+      "spec": {
+        "actors": [
+          "support_agent",
+          "admin"
+        ],
+        "uses_data": [
+          "ticket"
+        ]
+      },
+      "refs": [
+        "actor:admin",
+        "actor:support_agent",
+        "data_entity:ticket"
+      ]
+    },
+    {
+      "kind": "scene",
+      "id": "scene:submit_ticket",
+      "spec": {
+        "entry": true,
+        "actors": [
+          "end_user"
+        ],
+        "uses_data": [
+          "ticket"
+        ],
+        "next": "triage"
+      },
+      "refs": [
+        "actor:end_user",
+        "data_entity:ticket",
+        "scene:triage"
+      ]
+    },
+    {
+      "kind": "scene",
+      "id": "scene:triage",
+      "spec": {
+        "actors": [
+          "support_agent"
+        ],
+        "uses_data": [
+          "ticket"
+        ],
+        "next": "resolve"
+      },
+      "refs": [
+        "actor:support_agent",
+        "data_entity:ticket",
+        "scene:resolve"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "schema_version": "sdde.phase_exit_checklist.v1",
+  "captured_at_utc": "2025-12-23T00:00:00Z",
+  "phases": [
+    {
+      "id": "contracts_manifest",
+      "label": "Contracts Manifest",
+      "requirements": [
+        {
+          "id": "contracts_manifest_gate_pass",
+          "gate_id": "contracts_manifest",
+          "report": "dist/contracts_manifest_report.json",
+          "expect": {
+            "ok": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "interop_rules",
+      "label": "Interop Rule Sources",
+      "requirements": [
+        {
+          "id": "interop_rules_gate_strict_ack",
+          "gate_id": "interop_rules",
+          "report": "dist/interop_rules_report.json",
+          "expect": {
+            "interop_strict_ack": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "design_plane",
+      "label": "Design Plane",
+      "requirements": [
+        {
+          "id": "design_plane_gate_pass",
+          "gate_id": "design_plane",
+          "report": "dist/design_plane_report.json",
+          "expect": {
+            "status": "pass"
+          }
+        }
+      ]
+    },
+    {
+      "id": "experience_plane",
+      "label": "Experience Plane",
+      "requirements": [
+        {
+          "id": "experience_plane_gate_pass",
+          "gate_id": "experience_plane",
+          "report": "dist/experience_plane_report.json",
+          "expect": {
+            "ok": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "competition_parity",
+      "label": "Comparison baseline",
+      "requirements": [
+        {
+          "id": "competition_parity_gate_pass",
+          "gate_id": "competition_parity",
+          "report": "dist/competition_report.json",
+          "expect": {
+            "ok": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "golden_path",
+      "label": "Golden Path (e2e proof run)",
+      "requirements": [
+        {
+          "id": "golden_path_gate_pass",
+          "gate_id": "golden_path",
+          "report": "dist/golden_path_gate_report.json",
+          "optional": true,
+          "expect": {
+            "status": "pass"
+          }
+        }
+      ]
+    }
+  ]
+}

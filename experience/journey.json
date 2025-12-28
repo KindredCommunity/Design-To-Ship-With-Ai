@@ -1,0 +1,271 @@
+{
+  "schema": "sdde.experience_journey.v1",
+  "version": "v1",
+  "captured_at_utc": "2025-12-25T00:00:00Z",
+  "personas": [
+    {
+      "id": "p_beginner",
+      "label": "committed beginner",
+      "goal": "Ship reliable software without manual coding"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "s_clone_to_ship",
+      "label": "Clone \u2192 Intake \u2192 Generate \u2192 Verify \u2192 Ship",
+      "persona_id": "p_beginner",
+      "success_signal": "dist/golden_path_report.json:ok == true"
+    },
+    {
+      "id": "s_design_ux_capstone",
+      "label": "Design + UX capstone: declare experience, design rules, interop constraints; ship evidence bundle",
+      "persona_id": "p_beginner",
+      "success_signal": "dist/capstones_report.json:capstones.design_ux.ok == true"
+    }
+  ],
+  "stages": [
+    {
+      "id": "st_clone",
+      "label": "Clone & run Day-0",
+      "scenario_ids": [
+        "s_clone_to_ship",
+        "s_design_ux_capstone"
+      ],
+      "required_states": [
+        "happy_path",
+        "confused",
+        "blocked",
+        "recovered"
+      ],
+      "actions": [
+        "Clone the repo",
+        "Run Day\u20110 bootstrap"
+      ],
+      "thoughts": [
+        "Is this real and runnable?",
+        "Did I set up correctly?"
+      ],
+      "emotions": [
+        "hopeful",
+        "curious"
+      ],
+      "pain_points": [
+        "environment mismatch",
+        "unclear instructions"
+      ],
+      "opportunities": [
+        "prove determinism early",
+        "show one-command sanity checks"
+      ],
+      "metrics": [
+        "time_to_first_success",
+        "day0_pass_rate"
+      ]
+    },
+    {
+      "id": "st_intake",
+      "label": "Deterministic intake",
+      "scenario_ids": [
+        "s_clone_to_ship",
+        "s_design_ux_capstone"
+      ],
+      "required_states": [
+        "happy_path",
+        "confused",
+        "blocked",
+        "recovered"
+      ],
+      "actions": [
+        "Complete deterministic intake forms",
+        "Confirm constraints and goals"
+      ],
+      "thoughts": [
+        "Am I giving the system enough clarity?",
+        "Will it misunderstand me?"
+      ],
+      "emotions": [
+        "cautious",
+        "relieved"
+      ],
+      "pain_points": [
+        "schema gaps",
+        "too many choices"
+      ],
+      "opportunities": [
+        "schema-led guidance",
+        "preview of generated artefacts"
+      ],
+      "metrics": [
+        "intake_completion_rate",
+        "intake_revision_count"
+      ]
+    },
+    {
+      "id": "st_generate",
+      "label": "Generate artefacts",
+      "scenario_ids": [
+        "s_clone_to_ship",
+        "s_design_ux_capstone"
+      ],
+      "required_states": [
+        "happy_path",
+        "confused",
+        "blocked",
+        "recovered"
+      ],
+      "actions": [
+        "Generate contracts and repo artefacts",
+        "Review diffs"
+      ],
+      "thoughts": [
+        "Do I trust what was generated?",
+        "What changed?"
+      ],
+      "emotions": [
+        "excited",
+        "alert"
+      ],
+      "pain_points": [
+        "large diffs",
+        "unclear provenance"
+      ],
+      "opportunities": [
+        "diff-first workflow",
+        "evidence cards per change"
+      ],
+      "metrics": [
+        "generation_success_rate",
+        "review_to_merge_time"
+      ]
+    },
+    {
+      "id": "st_verify",
+      "label": "Run gates",
+      "scenario_ids": [
+        "s_clone_to_ship",
+        "s_design_ux_capstone"
+      ],
+      "required_states": [
+        "happy_path",
+        "confused",
+        "blocked",
+        "recovered"
+      ],
+      "actions": [
+        "Run the gate suite",
+        "Read reports and fix failures"
+      ],
+      "thoughts": [
+        "What failed and why?",
+        "Is the fix deterministic?"
+      ],
+      "emotions": [
+        "focused"
+      ],
+      "pain_points": [
+        "opaque failures",
+        "missing artefacts"
+      ],
+      "opportunities": [
+        "actionable reports",
+        "repair loops"
+      ],
+      "metrics": [
+        "required_gates_pass_rate",
+        "verify_runtime_seconds"
+      ]
+    },
+    {
+      "id": "st_ship",
+      "label": "Ship a minimal release",
+      "scenario_ids": [
+        "s_clone_to_ship",
+        "s_design_ux_capstone"
+      ],
+      "required_states": [
+        "happy_path",
+        "confused",
+        "blocked",
+        "recovered"
+      ],
+      "actions": [
+        "Bundle release artefacts",
+        "Publish minimal release notes"
+      ],
+      "thoughts": [
+        "Is this safe to ship?",
+        "What is my rollback plan?"
+      ],
+      "emotions": [
+        "confident"
+      ],
+      "pain_points": [
+        "missing docs",
+        "unclear exit criteria"
+      ],
+      "opportunities": [
+        "phase-exit checklist",
+        "ship bundle gate"
+      ],
+      "metrics": [
+        "ship_bundle_ok_rate",
+        "first_user_success_rate"
+      ]
+    }
+  ],
+  "success_definition": {
+    "signal": "all_required_gates_pass",
+    "meaning": "Required gates pass with zero errors."
+  },
+  "state_catalog": {
+    "required_states": [
+      "happy_path",
+      "confused",
+      "blocked",
+      "recovered"
+    ],
+    "state_descriptions": {
+      "happy_path": "User progresses with confidence and no surprises.",
+      "confused": "User is uncertain what to do next; needs clearer guidance.",
+      "blocked": "User cannot proceed without help (missing prereq, error, mismatch).",
+      "recovered": "User returns to progress after help, retry, or repair loop."
+    }
+  },
+  "core_tasks": [
+    {
+      "id": "t_clone",
+      "label": "Clone repo and run Day\u20110",
+      "stage_id": "st_clone"
+    },
+    {
+      "id": "t_intake",
+      "label": "Complete deterministic intake",
+      "stage_id": "st_intake"
+    },
+    {
+      "id": "t_generate",
+      "label": "Generate artefacts",
+      "stage_id": "st_generate"
+    },
+    {
+      "id": "t_verify",
+      "label": "Run gate suite",
+      "stage_id": "st_verify"
+    },
+    {
+      "id": "t_ship",
+      "label": "Ship minimal release bundle",
+      "stage_id": "st_ship"
+    },
+    {
+      "id": "t_capstone_design_ux_run",
+      "label": "Run the Design + UX capstone workflow",
+      "stage_id": "st_verify"
+    },
+    {
+      "id": "t_capstone_design_ux_review",
+      "label": "Review the Design + UX evidence bundle",
+      "stage_id": "st_ship"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+sddl_version: 1
+feature:
+  name: Hello Support Queue
+  intent: Deterministic support ticketing flow with roles, policies, and auditable UX artefacts.
+palettes:
+  - Identity & Access
+  - Communication & Social Surfaces
+  - Collaboration & Work
+  - Governance/Rules & Policy
+  - Reputation/Trust & Safety
+  - Infrastructure/Data/Files
+actors:
+  end_user:
+    role: requester
+  support_agent:
+    role: agent
+  admin:
+    role: admin
+data:
+  ticket:
+    fields:
+      - id
+      - subject
+      - body
+      - status
+      - created_at
+      - updated_at
+    owners:
+      - end_user
+    readers:
+      - end_user
+      - support_agent
+      - admin
+    writers:
+      - end_user
+      - support_agent
+      - admin
+policies:
+  access_control:
+    note: Only authenticated actors may view or modify tickets; admin may audit.
+    actors:
+      - end_user
+      - support_agent
+      - admin
+    uses_data:
+      - ticket
+  moderation:
+    note: User content may be moderated; log actions for review.
+    actors:
+      - support_agent
+      - admin
+    uses_data:
+      - ticket
+scenes:
+  submit_ticket:
+    entry: true
+    actors:
+      - end_user
+    uses_data:
+      - ticket
+    next: triage
+  triage:
+    actors:
+      - support_agent
+    uses_data:
+      - ticket
+    next: resolve
+  resolve:
+    actors:
+      - support_agent
+      - admin
+    uses_data:
+      - ticket
+flows:
+  - id: happy_path
+    actors:
+      - end_user
+      - support_agent
+    uses_data:
+      - ticket
+    scenes:
+      - submit_ticket
+      - triage
+      - resolve
+outputs:
+  artefacts:
+    - requirements_ir
+    - journey_map
+    - ui_sitemap

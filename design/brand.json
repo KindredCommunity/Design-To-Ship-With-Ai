@@ -1,0 +1,95 @@
+{
+  "captured_at_utc": "2025-12-20T00:00:00Z",
+  "brand_name": "Your Product",
+  "product_category": "software workbench",
+  "target_audience": {
+    "primary": "committed beginners who have vision and want enterprise-grade outcomes",
+    "secondary": "experienced engineers evaluating rigor, determinism, and safety"
+  },
+  "positioning": {
+    "one_sentence": "A precision-first design and engineering workbench that turns intent into audited, shippable software without hand-coding.",
+    "statement": {
+      "for": "committed beginners and small teams who want professional outcomes",
+      "who": "need reliability and control instead of trial-and-error prompting",
+      "is": "SDDE OS",
+      "that": "turns constrained intent into deterministic artefacts and runnable systems",
+      "unlike": "vibe coding and brittle one-off scaffolds",
+      "because": "every decision is captured in files and enforced by gates"
+    }
+  },
+  "promise": {
+    "functional": [
+      "You can ship a working product from a repo with a reproducible flow",
+      "You can iterate without silently breaking guarantees",
+      "You can audit what changed and why"
+    ],
+    "emotional": [
+      "calm confidence",
+      "felt control",
+      "professional credibility"
+    ]
+  },
+  "differentiators": [
+    "schema-locked intent instead of free-text requirements",
+    "gates as executable guarantees",
+    "evidence-led change logs",
+    "printed-repo audit trail"
+  ],
+  "reasons_to_believe": [
+    "The repo contains runnable gates and manifests, not marketing claims",
+    "Every generation step emits structured reports you can inspect",
+    "Failure modes are named and tested, not denied"
+  ],
+  "competitors_and_alternatives": [
+    {
+      "name": "manual coding",
+      "note": "maximum flexibility but high cognitive load and slow feedback loops for beginners"
+    },
+    {
+      "name": "vibe coding",
+      "note": "fast scaffolds but weak guarantees and high drift risk"
+    },
+    {
+      "name": "low-code builders",
+      "note": "quick outcomes but limited portability and hard-to-audit constraints"
+    }
+  ],
+  "voice": {
+    "adjectives": [
+      "precise",
+      "calm",
+      "direct",
+      "empowering"
+    ],
+    "do": [
+      "use concrete nouns and verifiable claims",
+      "prefer short sentences when giving instructions",
+      "name tradeoffs explicitly",
+      "use consistent terminology (palettes, gates, evidence, SDDL)"
+    ],
+    "dont": [
+      "overpromise or imply magic",
+      "use hype language (revolutionary, limitless) without proof",
+      "change tone between playful and corporate in the same surface",
+      "borrow competitor slogans or distinctive phrasing"
+    ]
+  },
+  "style_anchors": {
+    "visual_metaphors": [
+      "workbench",
+      "blueprint",
+      "control panel",
+      "flight checklist"
+    ],
+    "avoid": [
+      "neon cyberpunk by default",
+      "overly playful gradients for serious workflows",
+      "dense dashboards without hierarchy"
+    ]
+  },
+  "constraints": {
+    "no_deceptive_claims": true,
+    "no_implied_psychometrics": true,
+    "inspiration_is_evidence_only": true
+  }
+}

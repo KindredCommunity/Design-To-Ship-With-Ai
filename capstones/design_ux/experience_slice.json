@@ -1,0 +1,80 @@
+{
+  "schema": "sdde.capstone_experience_slice.v1",
+  "version": "v1",
+  "captured_at_utc": "2025-12-25T00:00:00Z",
+  "capstone_id": "design_ux",
+  "persona_id": "p_beginner",
+  "scenario_id": "s_design_ux_capstone",
+  "binds": {
+    "promise": {
+      "file": "experience/promise.json",
+      "exercises": [
+        "Beginner intake is schema-locked (NO_FREE_TEXT_INTAKE_V1).",
+        "Experience outcomes are declared as contracts (promise, journey, blueprint, metrics).",
+        "Capstones ship reviewer-facing evidence bundles (reports + artefacts)."
+      ]
+    },
+    "journey": {
+      "file": "experience/journey.json",
+      "stages": [
+        "st_clone",
+        "st_intake",
+        "st_generate",
+        "st_verify",
+        "st_ship"
+      ]
+    },
+    "service_blueprint": {
+      "file": "experience/service_blueprint.json",
+      "evidence_artifacts": [
+        "dist/verify_report.json",
+        "dist/capstones_report.json"
+      ]
+    },
+    "metrics": {
+      "file": "experience/metrics.json",
+      "north_star": "ns_golden_path",
+      "success_signals": [
+        "dist/capstones_report.json:capstones.design_ux.ok == true",
+        "dist/experience_plane_report.json:ok == true"
+      ]
+    },
+    "support_posture": {
+      "file": "experience/support.json",
+      "channels": [
+        "docs",
+        "community",
+        "issues"
+      ]
+    }
+  },
+  "experience_outcomes": [
+    {
+      "id": "eo_promise_support_metrics_declared",
+      "outcome": "Promise, support posture, and success metrics are declared for the scenario (reviewable, not implied).",
+      "evidence": [
+        "dist/experience_plane_report.json: ok == true"
+      ]
+    },
+    {
+      "id": "eo_journey_is_actionable",
+      "outcome": "Journey enumerates core tasks and handoffs for both customer and support agent, without hidden steps.",
+      "evidence": [
+        "dist/experience_plane_report.json: ok == true"
+      ]
+    },
+    {
+      "id": "eo_review_signals_present",
+      "outcome": "Reviewer-facing signals and outcomes for this capstone appear in dist/capstones_report.json.",
+      "evidence": [
+        "dist/capstones_report.json: design_ux ok == true"
+      ]
+    }
+  ],
+  "reviewer_checks": [
+    "experience_plane_report.json exists and ok == true",
+    "capstones_report.json exists and lists design_ux capstone ok == true",
+    "design_ux.zip exists and contains the capstone folder (contracts + scope lock)",
+    "the corresponding dist/*_report.json files exist and are ok == true"
+  ]
+}

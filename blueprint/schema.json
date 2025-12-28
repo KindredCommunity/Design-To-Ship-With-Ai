@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "featureName": {
+      "type": "string"
+    },
+    "intent": {
+      "type": "string"
+    },
+    "scenes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Screens or pages (for example 'landing: Job listings')."
+      }
+    },
+    "flows": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "User actions (for example 'visitor -> landing -> post-job')."
+      }
+    },
+    "states": {
+      "type": "object",
+      "description": "Named states such as 'loading' or 'error'.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "palettes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Names of Interaction Palettes (for example 'Identity & Access')."
+      },
+      "description": "Interaction Palettes that this feature participates in."
+    },
+    "p_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "description": "Optional precision or risk level for this feature (1 to 5)."
+    }
+  },
+  "required": [
+    "featureName",
+    "intent",
+    "scenes",
+    "flows"
+  ],
+  "additionalProperties": true
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "sdde.kit.v1",
+  "id": "kit.workbench.web",
+  "version": "0.1.0",
+  "description": "Adds a web-hosted workbench lane (browser IDE + wizard runner) without changing kernel contracts.",
+  "provides": [
+    "workbench.web"
+  ],
+  "requires": [],
+  "entrypoints": {
+    "docs": "kits/workbench_web/README.md"
+  }
+}

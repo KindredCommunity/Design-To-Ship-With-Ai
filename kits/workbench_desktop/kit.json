@@ -1,0 +1,13 @@
+{
+  "schema": "sdde.kit.v1",
+  "id": "kit.workbench.desktop",
+  "version": "0.1.0",
+  "description": "Adds a desktop workbench lane (launcher + reports viewer) without changing kernel contracts.",
+  "provides": [
+    "workbench.desktop"
+  ],
+  "requires": [],
+  "entrypoints": {
+    "docs": "kits/workbench_desktop/README.md"
+  }
+}

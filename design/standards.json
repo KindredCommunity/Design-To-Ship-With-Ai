@@ -1,0 +1,50 @@
+{
+  "schema": "sdde.design_standards.v1",
+  "wcag": {
+    "target": "AA",
+    "contrast": {
+      "text_min_ratio": 4.5,
+      "large_text_min_ratio": 3.0,
+      "non_text_min_ratio": 3.0
+    }
+  },
+  "usability": {
+    "heuristics": [
+      "visibility_of_system_status",
+      "match_to_real_world",
+      "user_control_and_freedom",
+      "consistency_and_standards",
+      "error_prevention",
+      "recognition_not_recall",
+      "flexibility_and_efficiency",
+      "aesthetic_and_minimalist_design",
+      "recover_from_errors",
+      "help_and_documentation"
+    ],
+    "source": "nngroup_10_heuristics"
+  },
+  "perception": {
+    "gestalt": [
+      "proximity",
+      "similarity",
+      "common_region",
+      "continuity",
+      "closure",
+      "figure_ground",
+      "symmetry"
+    ]
+  },
+  "tokens": {
+    "format": "dtcg_draft",
+    "require_descriptions": true
+  },
+  "trend": {
+    "horizon_days": 365,
+    "refresh_policy": "review_and_reaffirm_or_replace"
+  },
+  "policy": {
+    "copy_assets": "forbidden",
+    "license_confidence_required": true,
+    "usage": "inspiration_only"
+  }
+}

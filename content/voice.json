@@ -1,0 +1,75 @@
+{
+  "schema": "sdde.content_voice.v1",
+  "captured_at_utc": "2025-12-20T00:00:00Z",
+  "voice": {
+    "tone_axes": [
+      {
+        "name": "formal_to_casual",
+        "value": 0.45
+      },
+      {
+        "name": "playful_to_serious",
+        "value": 0.55
+      },
+      {
+        "name": "concise_to_patient",
+        "value": 0.7
+      }
+    ],
+    "do": [
+      "Use plain language.",
+      "Say what happens next.",
+      "Prefer active voice and specific verbs.",
+      "Respect the user\u2019s effort."
+    ],
+    "dont": [
+      "Use guilt, shame, or urgency tricks.",
+      "Use jargon without defining it.",
+      "Hide error causes or recovery steps."
+    ]
+  },
+  "microcopy_rules": {
+    "error_messages": {
+      "must_include": [
+        "what happened",
+        "why it happened (if known)",
+        "how to fix",
+        "how to get help"
+      ],
+      "tone": "calm_constructive",
+      "forbidden": [
+        "Unknown error",
+        "Something went wrong"
+      ]
+    },
+    "confirmations": {
+      "must_include": [
+        "what changed",
+        "where to find it",
+        "how to undo if possible"
+      ]
+    }
+  },
+  "lexicon": {
+    "preferred_terms": {
+      "project": [
+        "project",
+        "workspace"
+      ],
+      "delete": [
+        "delete",
+        "remove"
+      ]
+    },
+    "avoid_terms": [
+      "obviously",
+      "simply"
+    ]
+  },
+  "review": {
+    "reviewed": false,
+    "reviewed_by": "",
+    "reviewed_at_utc": null,
+    "notes": "Set reviewed=true after you review the voice against real UI copy."
+  }
+}

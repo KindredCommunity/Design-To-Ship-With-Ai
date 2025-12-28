@@ -1,0 +1,13 @@
+{
+  "schema": "sdde.kit.v1",
+  "id": "kit.observability",
+  "version": "0.1.0",
+  "description": "Observability playbooks (logs, error tracking, telemetry) mapped from contracts/observability.plan.json. Kernel-neutral; documentation-first.",
+  "provides": [
+    "observability.playbooks"
+  ],
+  "requires": [],
+  "entrypoints": {
+    "docs": "kits/observability/README.md"
+  }
+}

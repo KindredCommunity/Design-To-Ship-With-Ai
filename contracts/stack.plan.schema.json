@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SDDE Stack Plan (contracts/stack.plan.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "sdde.stack.plan.v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "undecided",
+        "chosen"
+      ],
+      "default": "undecided"
+    },
+    "framework": {
+      "type": "string"
+    },
+    "database": {
+      "type": "string"
+    },
+    "auth": {
+      "type": "string"
+    },
+    "payments": {
+      "type": "string"
+    },
+    "hosting": {
+      "type": "string"
+    },
+    "constraints": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    }
+  },
+  "required": [
+    "schema",
+    "framework",
+    "database",
+    "auth",
+    "payments",
+    "hosting",
+    "constraints"
+  ]
+}

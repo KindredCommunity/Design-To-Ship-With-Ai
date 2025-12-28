@@ -1,0 +1,95 @@
+{
+  "created_at_utc": "2025-12-25T00:00:00Z",
+  "id": "capstone_brownfield",
+  "outputs": [
+    "capstones/brownfield/feature.json",
+    "dist/sddl_compile_capstone_brownfield.json",
+    "dist/brownfield_report.json",
+    "dist/brownfield_overlay.patch",
+    "dist/verify_report.json",
+    "dist/capstones_report.json",
+    "dist/ship_bundles/brownfield.zip"
+  ],
+  "schema": "sdde.workflow.v1",
+  "steps": [
+    {
+      "argv": [
+        "python3",
+        "tools/sddl_compile.py",
+        "capstones/brownfield/feature.sddl",
+        "--strict",
+        "--emit-primitives",
+        "--write-report",
+        "dist/sddl_compile_capstone_brownfield.json"
+      ],
+      "id": "compile_sddl",
+      "must_pass": true
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/copy_tree.py",
+        "--src",
+        "capstones/brownfield/legacy_repo",
+        "--dst",
+        "dist/brownfield_workdir/legacy_repo"
+      ],
+      "id": "copy_legacy_repo",
+      "must_pass": true
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/brownfield.py",
+        "--root",
+        "dist/brownfield_workdir/legacy_repo",
+        "--out",
+        "dist/brownfield_report.json",
+        "--emit-overlay-patch",
+        "dist/brownfield_overlay.patch"
+      ],
+      "id": "brownfield_inventory",
+      "must_pass": true
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/sdde_verify.py",
+        "--repo",
+        ".",
+        "--out-dir",
+        "dist",
+        "--include-phase-exit"
+      ],
+      "id": "verify",
+      "must_pass": true
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/sdde_capstones_gate.py",
+        "--root",
+        ".",
+        "--capstones",
+        "capstones",
+        "--out-dir",
+        "dist"
+      ],
+      "id": "capstones_gate",
+      "must_pass": true
+    },
+    {
+      "argv": [
+        "python3",
+        "tools/ship_bundle.py",
+        "--root",
+        "capstones/brownfield",
+        "--out",
+        "dist/ship_bundles/brownfield.zip"
+      ],
+      "id": "ship_bundle",
+      "must_pass": true
+    }
+  ],
+  "title": "Capstone \u2014 Brownfield (Legacy Assimilation)"
+}

@@ -1,0 +1,37 @@
+{
+  "dials": {
+    "data_sensitivity": "internal",
+    "rigor_preset": "power",
+    "risk_tolerance": -1
+  },
+  "forbids": [],
+  "modes": {
+    "ai_mode": "offline",
+    "expert_mode": false
+  },
+  "notes": {
+    "audience": "non-specialist builder",
+    "constraints": [
+      "stdlib-only",
+      "stack-neutral kernel",
+      "deterministic intake"
+    ]
+  },
+  "palettes": [
+    "Identity & Access",
+    "Communication & Social Surfaces",
+    "Collaboration & Work",
+    "Governance/Rules & Policy",
+    "Reputation/Trust & Safety",
+    "Infrastructure/Data/Files",
+    "Connection/Integration",
+    "Content & Media"
+  ],
+  "pattern_selections": [],
+  "policy_packs": [],
+  "project": {
+    "name": "Design + UX Capstone",
+    "tagline": "Prove Experience \u2192 Design \u2192 Interop with contracts and reviewable evidence."
+  },
+  "schema": "sdde.intake.v1"
+}

@@ -1,0 +1,238 @@
+{
+  "meta": {
+    "allow_x": false,
+    "compiled_at_utc": "1970-01-01T00:00:00Z",
+    "compiler": "tools/sddl_compile.py",
+    "emit_primitives": true,
+    "source": "capstones/design_ux/feature.sddl",
+    "source_sha256": "2ff716730182f7620222fb77b9727418fc40c8b8c45c1d653b1e4c6cb2e7afc4",
+    "strict": true
+  },
+  "primitives": [
+    {
+      "id": "actor:customer",
+      "kind": "actor",
+      "spec": {
+        "role": "end_user"
+      }
+    },
+    {
+      "id": "actor:operator",
+      "kind": "actor",
+      "spec": {
+        "role": "architect_operator"
+      }
+    },
+    {
+      "id": "actor:support_agent",
+      "kind": "actor",
+      "spec": {
+        "role": "agent"
+      }
+    },
+    {
+      "id": "data_entity:contracts",
+      "kind": "data_entity",
+      "spec": {
+        "design_plane": {
+          "note": "Tokens, layout inventory, and brand rules live here.",
+          "path": "design/"
+        },
+        "experience_plane": {
+          "note": "Journey, metrics, and support posture live here.",
+          "path": "experience/"
+        },
+        "interop": {
+          "note": "Rule sources and import logs live here.",
+          "path": "interop/"
+        }
+      }
+    },
+    {
+      "id": "flow:experience_design_interop_chain",
+      "kind": "flow",
+      "spec": {
+        "id": "experience_design_interop_chain",
+        "steps": [
+          "declare_experience",
+          "declare_design",
+          "declare_interop",
+          "verify",
+          "package"
+        ]
+      }
+    },
+    {
+      "id": "palette:Collaboration & Work",
+      "kind": "palette",
+      "spec": {
+        "name": "Collaboration & Work"
+      }
+    },
+    {
+      "id": "palette:Communication & Social Surfaces",
+      "kind": "palette",
+      "spec": {
+        "name": "Communication & Social Surfaces"
+      }
+    },
+    {
+      "id": "palette:Connection/Integration",
+      "kind": "palette",
+      "spec": {
+        "name": "Connection/Integration"
+      }
+    },
+    {
+      "id": "palette:Content & Media",
+      "kind": "palette",
+      "spec": {
+        "name": "Content & Media"
+      }
+    },
+    {
+      "id": "palette:Governance/Rules & Policy",
+      "kind": "palette",
+      "spec": {
+        "name": "Governance/Rules & Policy"
+      }
+    },
+    {
+      "id": "palette:Identity & Access",
+      "kind": "palette",
+      "spec": {
+        "name": "Identity & Access"
+      }
+    },
+    {
+      "id": "palette:Infrastructure/Data/Files",
+      "kind": "palette",
+      "spec": {
+        "name": "Infrastructure/Data/Files"
+      }
+    },
+    {
+      "id": "palette:Reputation/Trust & Safety",
+      "kind": "palette",
+      "spec": {
+        "name": "Reputation/Trust & Safety"
+      }
+    },
+    {
+      "id": "policy:boundedness",
+      "kind": "policy",
+      "spec": {
+        "note": "This capstone measures outcomes by contracts + reports, not by subjective aesthetics."
+      }
+    },
+    {
+      "id": "scene:publish_evidence",
+      "kind": "scene",
+      "spec": {
+        "goal": "Operator publishes the gate reports as public claims for this release.",
+        "id": "publish_evidence"
+      }
+    },
+    {
+      "id": "scene:submit_request",
+      "kind": "scene",
+      "spec": {
+        "goal": "Customer submits a support request from a public-facing surface.",
+        "id": "submit_request"
+      }
+    },
+    {
+      "id": "scene:triage_and_reply",
+      "kind": "scene",
+      "spec": {
+        "goal": "Support agent triages and replies from an operator surface.",
+        "id": "triage_and_reply"
+      }
+    }
+  ],
+  "sddl": {
+    "actors": {
+      "customer": {
+        "role": "end_user"
+      },
+      "operator": {
+        "role": "architect_operator"
+      },
+      "support_agent": {
+        "role": "agent"
+      }
+    },
+    "data": {
+      "contracts": {
+        "design_plane": {
+          "note": "Tokens, layout inventory, and brand rules live here.",
+          "path": "design/"
+        },
+        "experience_plane": {
+          "note": "Journey, metrics, and support posture live here.",
+          "path": "experience/"
+        },
+        "interop": {
+          "note": "Rule sources and import logs live here.",
+          "path": "interop/"
+        }
+      }
+    },
+    "feature": {
+      "intent": "Prove Experience \u2192 Design \u2192 Interop end-to-end with contracts and gate reports.",
+      "name": "Design + UX Capstone"
+    },
+    "flows": [
+      {
+        "id": "experience_design_interop_chain",
+        "steps": [
+          "declare_experience",
+          "declare_design",
+          "declare_interop",
+          "verify",
+          "package"
+        ]
+      }
+    ],
+    "outputs": {
+      "artefacts": [
+        "dist/verify_report.json",
+        "dist/design_plane_report.json",
+        "dist/experience_plane_report.json",
+        "dist/interop_rules_report.json",
+        "dist/capstones_report.json",
+        "dist/ship_bundles/design_ux.zip"
+      ]
+    },
+    "palettes": [
+      "Identity & Access",
+      "Communication & Social Surfaces",
+      "Collaboration & Work",
+      "Governance/Rules & Policy",
+      "Reputation/Trust & Safety",
+      "Infrastructure/Data/Files",
+      "Connection/Integration",
+      "Content & Media"
+    ],
+    "policies": {
+      "boundedness": {
+        "note": "This capstone measures outcomes by contracts + reports, not by subjective aesthetics."
+      }
+    },
+    "scenes": [
+      {
+        "goal": "Customer submits a support request from a public-facing surface.",
+        "id": "submit_request"
+      },
+      {
+        "goal": "Support agent triages and replies from an operator surface.",
+        "id": "triage_and_reply"
+      },
+      {
+        "goal": "Operator publishes the gate reports as public claims for this release.",
+        "id": "publish_evidence"
+      }
+    ],
+    "sddl_version": 1
+  }
+}

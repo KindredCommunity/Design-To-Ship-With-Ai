@@ -1,0 +1,696 @@
+{
+  "captured_at_utc": "2025-12-25T23:54:33Z",
+  "milestones": [
+    {
+      "artefacts": [
+        "tools/book_authoring_only_guard.py",
+        "tools/release_scrub.py",
+        "dist/publish_report.json"
+      ],
+      "definition_of_done": [
+        "publish_ready passes with book_authoring_only_guard and release_scrub producing a clean public manuscript.",
+        "No public chapter contains chat-window, prompt-cycle, or production-workflow instructions."
+      ],
+      "depends_on": [],
+      "gates": [
+        "publish_ready"
+      ],
+      "id": "public_prose_authoring_isolation",
+      "notes": "Maintainer-only sections are wrapped in HTML comments (AUTHORING_ONLY markers) and stripped from release builds; prose guard updated to support comment markers.",
+      "status": "finished",
+      "tags": [
+        "publish_ready",
+        "prose"
+      ],
+      "title": "Public prose scrub: isolate maintainer content and remove inside-baseball language",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "contracts/manifest.json",
+        "contracts/manifest.policy.json",
+        "tools/sdde_contracts_manifest_gate.py",
+        "dist/contracts_manifest_report.json"
+      ],
+      "definition_of_done": [
+        "contracts/manifest.json and contracts/manifest.policy.json list required artefacts and tools.",
+        "sdde_contracts_manifest_gate fails if required artefacts are missing."
+      ],
+      "depends_on": [],
+      "gates": [
+        "contracts_manifest"
+      ],
+      "id": "contracts_manifest_no_regressions",
+      "notes": "",
+      "status": "finished",
+      "tags": [
+        "publish_ready",
+        "contracts"
+      ],
+      "title": "Contracts manifest: required repo artefacts cannot silently disappear",
+      "tracks": [
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "tools/sdde_experience_plane_gate.py",
+        "interop/rule_sources.json",
+        "interop/import_log.json"
+      ],
+      "definition_of_done": [
+        "Experience Plane chapter teaches five planes, journey mapping, and metrics, and maps each to concrete artefacts and gates.",
+        "Interop rule-sources contracts and interop gate are referenced wherever parity/ubiquity claims appear."
+      ],
+      "depends_on": [
+        "contracts_manifest_no_regressions"
+      ],
+      "gates": [
+        "experience_plane",
+        "interop"
+      ],
+      "id": "experience_design_interop_parity",
+      "notes": "Completed: Five Planes mapping table hardened; ubiquity section includes manifest+interop breakers; references normalized.",
+      "status": "finished",
+      "tags": [
+        "publish_ready",
+        "experience",
+        "design",
+        "interop"
+      ],
+      "title": "Experience Plane + Design Plane + Interop parity: theory maps to contracts and gates",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "blueprint/intake.schema.json",
+        "tools/sdde_schema_lock_gate.py"
+      ],
+      "definition_of_done": [
+        "All negotiated numeric dials in schemas exclude 0 and default to a weak but directional value (+1 or -1).",
+        "Gates reject 0 everywhere the system claims 'no neutral'."
+      ],
+      "depends_on": [],
+      "gates": [
+        "schema_lock"
+      ],
+      "id": "no_zero_everywhere",
+      "notes": "No neutral: negotiated dials are always directional (weak defaults use ±1).",
+      "status": "finished",
+      "tags": [
+        "kernel",
+        "contracts",
+        "publish_ready"
+      ],
+      "title": "No-zero invariant: all negotiated dials and tradeoffs forbid 0 (forced direction)",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "contracts/rigor.json",
+        "blueprint/tradeoffs.resolved.schema.json",
+        "tools/os_wizard.py",
+        "blueprint/tradeoffs.interview.schema.json",
+        "contracts/tradeoffs.question_bank.json",
+        "tools/tradeoffs_interview.py",
+        "blueprint/tradeoffs.interview.json"
+      ],
+      "definition_of_done": [
+        "All questions are scenario-driven dilemmas with forced direction and a conviction scale.",
+        "The interview proceeds by sampling until min_samples and certainty thresholds are met (per rigor preset).",
+        "If the user refuses, the system records a low-conviction directional answer or switches to a mode where the axis is deferred.",
+        "If the user is not ready to answer, they still pick a direction with low conviction (1). If they want no interview today, they choose a preset where tradeoff questions do not run (Quick)."
+      ],
+      "depends_on": [
+        "no_zero_everywhere"
+      ],
+      "gates": [
+        "tradeoffs_gate"
+      ],
+      "id": "story_dilemma_interrogator_loop",
+      "notes": "",
+      "status": "finished",
+      "tags": [
+        "ux",
+        "interrogator",
+        "publish_ready"
+      ],
+      "title": "Interrogator loop: scenario dilemmas, repeated sampling, certainty thresholds",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "blueprint/intake.schema.json",
+        "blueprint/targets.json",
+        "blueprint/targets.schema.json",
+        "contracts/stack.plan.json",
+        "dist/targets_report.json",
+        "kits/*"
+      ],
+      "definition_of_done": [
+        "Targets are explicit: surfaces + platform targets are captured deterministically in blueprint/targets.json with Now/Later/Not needed triage.",
+        "The targets gate passes and emits dist/targets_report.json.",
+        "Kits explain how surface targets map to deploy options without moving stack decisions into the kernel."
+      ],
+      "depends_on": [],
+      "gates": [
+        "schema_lock",
+        "targets"
+      ],
+      "id": "surfaces_and_platform_targets",
+      "last_updated_utc": "2025-12-24T00:00:00Z",
+      "notes": "Includes Windows/macOS/Linux/iOS/Android constraints and 'everywhere' ambitions.",
+      "status": "finished",
+      "tags": [
+        "workbench",
+        "kits",
+        "publish_ready"
+      ],
+      "title": "Surfaces and platform targets: web/mobile/desktop/cli/dapp and OS targets",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "tools/os_wizard.py",
+        "tools/openai_compat.py",
+        "dist/ai_connect_report.json"
+      ],
+      "definition_of_done": [
+        "A beginner can connect AI without editing .env files or running manual setup steps beyond pasting a key once.",
+        "Wizard supports hosted BYOK, local endpoint, and offline mode, with spend caps and a test-connection step."
+      ],
+      "depends_on": [],
+      "gates": [
+        "day0_runner"
+      ],
+      "id": "connect_ai_wizard",
+      "notes": "Must remain provider-neutral in the kernel; managed provisioning belongs in optional Kits.",
+      "status": "finished",
+      "tags": [
+        "day0",
+        "workbench",
+        "publish_ready"
+      ],
+      "title": "Connect AI protocol: default-on, near-zero friction setup with caps and safe storage",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "contracts/workflow.policy.json",
+        "kits/workbench_web/*",
+        "kits/workbench_desktop/*"
+      ],
+      "definition_of_done": [
+        "Book clearly offers at least one beginner-default workbench lane with minimal friction.",
+        "Optional Kits describe a web-hosted workbench and a desktop wrapper without changing kernel contracts."
+      ],
+      "depends_on": [
+        "surfaces_and_platform_targets"
+      ],
+      "gates": [
+        "publish_ready"
+      ],
+      "id": "workbench_interfaces",
+      "notes": "CLI wizard exists (tools/os_wizard.py). Optional web/desktop workbench Kits added under kits/ without changing kernel contracts.",
+      "status": "finished",
+      "tags": [
+        "workbench",
+        "kits",
+        "publish_ready"
+      ],
+      "title": "Workbench interfaces: CLI, desktop, and web workbench lanes (kit-level)",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "kits/deploy/*",
+        "kits/observability/*"
+      ],
+      "definition_of_done": [
+        "Book offers a beginner-safe deployment path and suggests alternatives (e.g., Vercel/Netlify/Fly/Render; Sentry/OpenTelemetry) as optional Kits.",
+        "Wizard can enable a default observability path with safe defaults."
+      ],
+      "depends_on": [],
+      "gates": [
+        "publish_ready"
+      ],
+      "id": "deploy_and_observability_kits",
+      "notes": "Kits added: kits/deploy and kits/observability; wizard points to these playbooks.",
+      "status": "finished",
+      "tags": [
+        "kits",
+        "publish_ready"
+      ],
+      "title": "Deploy and observability kits: hosting + error reporting + analytics alternatives",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "dist/*_report.json",
+        "tools/sdde_verify.py",
+        "dist/doctor_report.json",
+        "dist/debug_bundle_*.zip",
+        "tools/sdde_doctor.py",
+        "tools/sdde_debug_bundle.py",
+        "tools/os_wizard.py"
+      ],
+      "definition_of_done": [
+        "Book teaches how to diagnose failures using reports, logs, and deterministic re-runs.",
+        "Golden Path includes a troubleshooting table and 'done looks like' checklist.",
+        "Doctor produces a single report with common beginner pitfalls and next-step hints.",
+        "Debug Bundle produces a redacted ZIP suitable for asking for help (reports + contracts, never secrets)."
+      ],
+      "depends_on": [],
+      "gates": [
+        "sdde_verify"
+      ],
+      "id": "testing_debugging_story",
+      "notes": "",
+      "status": "finished",
+      "tags": [
+        "quality",
+        "publish_ready"
+      ],
+      "title": "Testing and debugging: beginner-visible checks, logs, and failure recovery",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "book_bootstrap.py",
+        "tools/sdde_extract_repo_from_book.py",
+        "tools/check_code_fences.py",
+        "tools/sdde_gate.py"
+      ],
+      "definition_of_done": [
+        "book_bootstrap.py extracts tools/* from the manuscript using 3+ backtick fences and then runs sdde_gate successfully.",
+        "Repo extraction from the manuscript supports 4+ backtick fences for printed files and rejects malformed fence closures.",
+        "The extraction + verification path remains stdlib-only and produces actionable error messages when a block is malformed."
+      ],
+      "depends_on": [],
+      "gates": [
+        "sdde_gate"
+      ],
+      "id": "bootstrap_fence_parsing_v1",
+      "notes": "Implementation note: capture the opening fence string (3+ backticks) and require an exact match for the closing fence; allow an optional language token on the opening fence.",
+      "status": "finished",
+      "tags": [
+        "day0",
+        "reliability",
+        "publish_ready"
+      ],
+      "title": "Book bootstrap: parse printed file blocks with 3+ backtick fences",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "tools/sdde_connect_ai.py",
+        "tools/sdde_ai_connection_gate.py",
+        "contracts/ai.connection.json",
+        "contracts/ai.connection.schema.json",
+        ".gitignore",
+        "dist/ai_connection_report.json"
+      ],
+      "definition_of_done": [
+        "Operator can run Connect AI (wizard) to produce contracts/ai.connection.json without editing .env manually.",
+        "ai_connection gate produces dist/ai_connection_report.json and never writes secrets into reports.",
+        ".gitignore protects .env and .sdde/secrets.json by default."
+      ],
+      "depends_on": [],
+      "gates": [
+        "ai_connection"
+      ],
+      "id": "connect_ai_protocol_v1",
+      "notes": "",
+      "status": "finished",
+      "tags": [
+        "day0",
+        "workbench",
+        "ai",
+        "publish_ready"
+      ],
+      "title": "Connect AI protocol: beginner-safe wizard + redacted contract + hygiene gate",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "contracts/deploy.plan.json",
+        "contracts/deploy.plan.schema.json",
+        "contracts/observability.plan.json",
+        "contracts/observability.plan.schema.json",
+        "tools/sdde_deploy_plan_gate.py",
+        "tools/sdde_observability_plan_gate.py"
+      ],
+      "definition_of_done": [
+        "OS Wizard can capture deploy and observability choices without free-text and write the plan contracts.",
+        "sdde_verify runs both gates and produces redacted reports in dist/.",
+        "Plans are coherent with targets when triage is 'now' (surface matches primary surface; provider allowed)."
+      ],
+      "depends_on": [
+        "surfaces_and_platform_targets"
+      ],
+      "gates": [
+        "deploy_plan_gate",
+        "observability_plan_gate"
+      ],
+      "id": "deploy_observability_plans",
+      "notes": "",
+      "status": "finished",
+      "tags": [
+        "workbench",
+        "deploy",
+        "observability",
+        "publish_ready"
+      ],
+      "title": "Deploy + Observability plans: beginner-safe, stack-neutral setup with gates",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "capstones/hello_support_queue/",
+        "dist/capstones_report.json",
+        "dist/ship_bundles/hello_support_queue.zip"
+      ],
+      "definition_of_done": [
+        "The hello_support_queue capstone runs end-to-end and produces a reproducible ship bundle zip."
+      ],
+      "depends_on": [
+        "connect_ai_protocol_v1",
+        "workbench_interfaces",
+        "bootstrap_fence_parsing_v1"
+      ],
+      "gates": [
+        "tools/sdde_verify.py",
+        "tools/sdde_capstones_gate.py",
+        "tools/ship_bundle.py"
+      ],
+      "id": "capstone_greenfield_v1",
+      "notes": "This is the reference greenfield capstone used throughout the book.",
+      "status": "finished",
+      "tags": [
+        "publish_ready",
+        "capstones",
+        "greenfield",
+        "ship"
+      ],
+      "title": "Capstone (greenfield) v1 — Hello Support Queue",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "capstones/design_ux/",
+        "dist/verify_report.json",
+        "dist/capstones_report.json"
+      ],
+      "definition_of_done": [
+        "A design/UX capstone exists with contracts, artefacts, and gates proving the Experience + Design planes end-to-end."
+      ],
+      "depends_on": [
+        "experience_design_interop_parity",
+        "workbench_interfaces"
+      ],
+      "gates": [
+        "tools/sdde_verify.py",
+        "tools/sdde_capstones_gate.py"
+      ],
+      "id": "capstone_design_ux_v1",
+      "notes": "Must include measurable UX principles mapped to contracts and enforced by gates.",
+      "status": "finished",
+      "tags": [
+        "capstones",
+        "design",
+        "ux"
+      ],
+      "title": "Capstone (design + UX) v1 — Experience → Design → Interop",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ],
+      "completed_at_utc": "2025-12-25T23:54:33Z"
+    },
+    {
+      "artefacts": [
+        "capstones/brownfield/",
+        "dist/brownfield_overlay.patch",
+        "dist/brownfield_report.json",
+        "dist/capstones_report.json",
+        "dist/ship_bundles/brownfield.zip",
+        "workflows/capstone_brownfield.json"
+      ],
+      "definition_of_done": [
+        "A brownfield capstone exists at capstones/brownfield/ with a deterministic intake.json, a valid feature.sddl, and a compiled feature.json that matches compiler output under tools/sddl_compile.py (strict + emit_primitives). A workflow (workflows/capstone_brownfield.json) demonstrates inventory of a legacy repo, emits dist/brownfield_report.json and an additive-only overlay patch (dist/brownfield_overlay.patch), passes tools/sdde_verify.py and tools/sdde_capstones_gate.py, and ships a bundle to dist/ship_bundles/brownfield.zip."
+      ],
+      "depends_on": [
+        "workbench_interfaces",
+        "bootstrap_fence_parsing_v1"
+      ],
+      "gates": [
+        "tools/brownfield.py",
+        "tools/copy_tree.py",
+        "tools/sdde_capstones_gate.py",
+        "tools/sdde_verify.py",
+        "tools/sddl_compile.py",
+        "tools/sddl_lint.py"
+      ],
+      "id": "capstone_brownfield_v1",
+      "notes": "Stack-specific adapters belong in optional Kits; the capstone proves the method and evidence trail.",
+      "status": "finished",
+      "tags": [
+        "publish_ready",
+        "capstones",
+        "brownfield"
+      ],
+      "title": "Capstone (brownfield) v1 — Legacy assimilation with characterization",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "capstones/hello_support_queue/README.md",
+        "capstones/hello_support_queue/intake.json",
+        "capstones/hello_support_queue/feature.sddl",
+        "workflows/capstone_hello_support_queue.json",
+        "tools/sdde_capstones_gate.py",
+        "tools/ship_bundle.py",
+        "dist/capstones_report.json",
+        "dist/ship_bundles/hello_support_queue.zip",
+        "capstones/hello_support_queue/"
+      ],
+      "definition_of_done": [
+        "Three reproducible capstones exist and are gate-validated:",
+        "Greenfield: hello_support_queue (shipped zip)",
+        "Design/UX: design_plane end-to-end artefacts (contracts + gate reports)",
+        "Brownfield: characterization + temporary contracts + safe migration plan"
+      ],
+      "depends_on": [
+        "workbench_interfaces"
+      ],
+      "gates": [
+        "capstones",
+        "workflow"
+      ],
+      "id": "capstones_v1",
+      "notes": "Greenfield capstone exists. Design/UX and brownfield capstones must be added before publish-ready.\nBrownfield is required for credibility; stack-specific details belong in optional Kits.",
+      "status": "middle",
+      "tags": [
+        "capstones",
+        "workflows",
+        "ship"
+      ],
+      "title": "Capstones v1 (greenfield + design/UX + brownfield)",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "tools/publish_ready.py",
+        "tools/publish_pack.py",
+        "tools/release_scrub.py",
+        "workflows/publish_pack.json",
+        "dist/publish_report.json",
+        "dist/release/book_public.md",
+        "dist/publish_pack.zip",
+        "dist/publish_pack_report.json"
+      ],
+      "definition_of_done": [
+        "publish_ready produces a public manuscript and publish report without leaking maintainer-only material.",
+        "publish_pack assembles a deterministic release directory and can emit a deterministic zip bundle.",
+        "A release workflow exists that composes publish_ready + capstone bundle + publish_pack."
+      ],
+      "depends_on": [
+        "public_prose_authoring_isolation",
+        "capstones_v1"
+      ],
+      "gates": [
+        "publish_ready"
+      ],
+      "id": "publishing_pack_v1",
+      "notes": "The publishing pack is a single artefact that reviewers can verify offline.",
+      "status": "finished",
+      "tags": [
+        "publish",
+        "release",
+        "pack",
+        "publish_ready"
+      ],
+      "title": "Publishing pack: deterministic release bundle",
+      "tracks": [
+        "operator",
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "conformance/",
+        "tools/sdde_conformance_gate.py",
+        "dist/conformance_report.json"
+      ],
+      "definition_of_done": [
+        "Conformance harness exists, and release discipline is enforceable:",
+        "Conformance report comparable to upstream",
+        "Release CI runs publish_ready + sdde_verify + conformance on tags",
+        "Contribution/governance docs reflect the gates and contracts"
+      ],
+      "depends_on": [
+        "publishing_pack_v1"
+      ],
+      "gates": [],
+      "id": "community_governance_v1",
+      "notes": "The kernel must be safe to fork: conformance makes community ownership real.",
+      "status": "middle",
+      "tags": [
+        "governance",
+        "conformance"
+      ],
+      "title": "Community governance v1 (conformance + CI + contribution docs)",
+      "tracks": [
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        ".github/workflows/release.yml",
+        "dist/publish_report.json"
+      ],
+      "definition_of_done": [
+        "A tagged release runs publish_ready + sdde_verify + conformance in CI with published reports as artefacts."
+      ],
+      "depends_on": [
+        "publishing_pack_v1",
+        "community_governance_v1"
+      ],
+      "gates": [
+        "tools/publish_ready.py"
+      ],
+      "id": "release_ci_v1",
+      "notes": "Must be stack-neutral; CI is a reference template that forks can copy.",
+      "status": "starting",
+      "tags": [
+        "ci",
+        "release",
+        "governance"
+      ],
+      "title": "Release CI v1 — tagged publish-ready pipeline",
+      "tracks": [
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "CONTRIBUTING.md",
+        "GOVERNANCE.md",
+        "CHANGELOG.md"
+      ],
+      "definition_of_done": [
+        "Contribution and governance docs exist and match the gates: decision records, change log discipline, and fork policy."
+      ],
+      "depends_on": [
+        "community_governance_v1"
+      ],
+      "gates": [],
+      "id": "governance_docs_v1",
+      "notes": "Should be short, enforceable, and aligned with the conformance harness.",
+      "status": "starting",
+      "tags": [
+        "governance",
+        "docs"
+      ],
+      "title": "Governance + contribution docs v1",
+      "tracks": [
+        "maintainer"
+      ]
+    },
+    {
+      "artefacts": [
+        "dist/refcheck_report.json",
+        "dist/authoring_only_guard_report.json"
+      ],
+      "definition_of_done": [
+        "Copy-edit and consistency pass across public prose; no meta/internal tone; consistent terminology; stable headings and cross-refs."
+      ],
+      "depends_on": [
+        "public_prose_authoring_isolation",
+        "publishing_pack_v1"
+      ],
+      "gates": [
+        "tools/book_refcheck.py",
+        "tools/book_authoring_only_guard.py"
+      ],
+      "id": "editorial_finish_v1",
+      "notes": "This is the final reader-facing polish gate before release.",
+      "status": "starting",
+      "tags": [
+        "prose",
+        "editorial",
+        "publish"
+      ],
+      "title": "Editorial finish v1 — public edition polish",
+      "tracks": [
+        "maintainer"
+      ]
+    }
+  ],
+  "schema": "sdde.milestones.v1"
+}

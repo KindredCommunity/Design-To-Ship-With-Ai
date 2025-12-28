@@ -1,0 +1,27 @@
+{
+  "allow_empty_tasks": true,
+  "allowed_argv0": [
+    "py",
+    "python3",
+    "python"
+  ],
+  "blocked_tokens": [
+    "sudo",
+    "rm",
+    "curl",
+    "wget",
+    "ssh",
+    "scp",
+    "powershell",
+    "cmd.exe"
+  ],
+  "max_argv_len": 30,
+  "max_output_chars": 4000,
+  "max_steps": 25,
+  "min_workflows": 2,
+  "required_workflow_ids": [
+    "day0",
+    "capstone_hello_support_queue"
+  ],
+  "schema": "sdde.workflow.policy.v1"
+}

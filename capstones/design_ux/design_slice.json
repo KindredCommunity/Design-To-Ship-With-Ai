@@ -1,0 +1,127 @@
+{
+  "schema": "sdde.capstone_design_slice.v1",
+  "version": "v1",
+  "captured_at_utc": "2025-12-25T00:00:00Z",
+  "capstone_id": "design_ux",
+  "scenario_id": "s_design_ux_capstone",
+  "intent": "Bind the Design Plane contracts to the capstone scenario and declare what counts as 'design done' in reviewer-visible, gate-checkable terms.",
+  "binds": {
+    "brand": {
+      "file": "design/brand.json"
+    },
+    "voice": {
+      "file": "content/voice.json"
+    },
+    "design_standards": {
+      "file": "design/standards.json"
+    },
+    "design_profile": {
+      "file": "design/profile.json"
+    },
+    "emotional_intent": {
+      "file": "design/emotions.json"
+    },
+    "tokens": {
+      "file": "design/tokens.json"
+    },
+    "reference_board": {
+      "file": "design/references.json"
+    },
+    "layout_inventory": {
+      "file": "design/layout_inventory.json",
+      "surfaces_in_scope": [
+        "support_request",
+        "support_queue",
+        "support_ticket"
+      ],
+      "components_must_cover": [
+        "form.support_request",
+        "input.email",
+        "input.subject",
+        "select.category",
+        "textarea.message",
+        "button.submit",
+        "table.support_queue",
+        "badge.status",
+        "textarea.reply",
+        "button.send"
+      ]
+    },
+    "a11y_requirements": {
+      "file": "a11y/requirements.json"
+    },
+    "ui_states": {
+      "file": "ui/states.json"
+    },
+    "responsive": {
+      "file": "ui/responsive.json"
+    },
+    "motion": {
+      "file": "ui/motion.json"
+    },
+    "ux_checklist": {
+      "file": "ux/checklist.json"
+    }
+  },
+  "design_outcomes": [
+    {
+      "id": "do_accessible_request_flow",
+      "outcome": "A customer can complete the support request flow with keyboard-only navigation and screen reader-friendly error messaging.",
+      "evidence": [
+        "dist/layout_report.json:ok == true",
+        "dist/a11y_report.json:ok == true",
+        "dist/ux_report.json:ok == true"
+      ]
+    },
+    {
+      "id": "do_operable_triage_flow",
+      "outcome": "A support agent can filter the queue, open a ticket, and reply without hidden state or ambiguous controls.",
+      "evidence": [
+        "dist/layout_report.json:ok == true",
+        "dist/ui_states_report.json:ok == true",
+        "dist/design_report.json:ok == true"
+      ]
+    },
+    {
+      "id": "do_coherent_brand_and_voice",
+      "outcome": "Microcopy is consistent with the declared brand voice and avoids internal authoring tone.",
+      "evidence": [
+        "dist/brand_report.json:ok == true",
+        "dist/content_voice_report.json:ok == true"
+      ]
+    }
+  ],
+  "reviewer_checks": [
+    {
+      "id": "design_plane_green",
+      "must_pass_reports": [
+        "dist/brand_report.json",
+        "dist/content_voice_report.json",
+        "dist/design_doctrine_report.json",
+        "dist/reference_board_report.json",
+        "dist/layout_report.json",
+        "dist/a11y_report.json",
+        "dist/ui_states_report.json",
+        "dist/responsive_report.json",
+        "dist/motion_report.json",
+        "dist/design_report.json",
+        "dist/ux_report.json",
+        "dist/design_plane_report.json"
+      ]
+    },
+    {
+      "id": "non_zero_counts",
+      "expectations": [
+        "dist/layout_report.json facts.surface_count >= 3",
+        "dist/layout_report.json facts.component_count >= 10",
+        "dist/design_plane_report.json summary.gates_total >= 5"
+      ],
+      "note": "These thresholds are intentionally small. They prevent a hollow pass (everything empty) while keeping the capstone bounded."
+    }
+  ],
+  "notes": [
+    "This slice is contract-driven: it names the exact files and surface ids the capstone uses.",
+    "Do not add new product stacks here. If you need stack-specific UI behaviour, put it in a Kit.",
+    "If you tighten the UX checklist (add reviewed items), keep it focused on the capstone surfaces above."
+  ]
+}

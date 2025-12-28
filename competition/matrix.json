@@ -1,0 +1,244 @@
+{
+  "schema": "sdde.competition.matrix.v1",
+  "captured_at_utc": "2025-12-23T00:00:00Z",
+  "non_negotiable_dimensions": [
+    "deterministic_intake",
+    "schema_lock",
+    "gates_as_contracts",
+    "evidence_outputs",
+    "kernel_stack_neutral",
+    "design_plane_contracts"
+  ],
+  "scales": {
+    "yes": "Shipped and usable for typical projects.",
+    "partial": "Exists but is incomplete, brittle, or requires significant manual glue.",
+    "no": "Not a stated capability.",
+    "unknown": "Not assessed / insufficient public evidence."
+  },
+  "dimensions": [
+    {
+      "id": "deterministic_intake",
+      "name": "Deterministic intent capture for beginners",
+      "weight": 5,
+      "kernel_target": "kernel",
+      "why": "Beginners must not rely on free-text prompts as the core intake. Intent must be structured, validated, and replayable."
+    },
+    {
+      "id": "schema_lock",
+      "name": "Schema lock and typed holes",
+      "weight": 5,
+      "kernel_target": "kernel",
+      "why": "The system must prevent invalid states by construction and refuse to compile when required holes are unfilled."
+    },
+    {
+      "id": "gates_as_contracts",
+      "name": "Executable gates as first-class contracts",
+      "weight": 5,
+      "kernel_target": "kernel",
+      "why": "Promises must be enforced by runnable checks that fail loudly and produce evidence."
+    },
+    {
+      "id": "evidence_outputs",
+      "name": "Evidence artefacts emitted on every run",
+      "weight": 5,
+      "kernel_target": "kernel",
+      "why": "Each run should produce machine-readable reports (what ran, what rules applied, what passed/failed)."
+    },
+    {
+      "id": "workflow_as_artefacts",
+      "name": "Workflow orchestration as artefacts (tasks, workflows, runs)",
+      "weight": 4,
+      "kernel_target": "kernel",
+      "why": "Work must remain legible across days/weeks; the workflow substrate cannot live only in informal notes."
+    },
+    {
+      "id": "multi_repo_atlas",
+      "name": "Multi-repo / monorepo repo-atlas support",
+      "weight": 4,
+      "kernel_target": "kernel",
+      "why": "Serious systems span multiple repos. The method must map and refresh cross-repo context deterministically."
+    },
+    {
+      "id": "rules_scoping",
+      "name": "Rule packs scoped by path/palette/domain",
+      "weight": 4,
+      "kernel_target": "kernel",
+      "why": "Constraints must be repo-committed, scoped, and provably applied per run."
+    },
+    {
+      "id": "provider_neutral",
+      "name": "Provider/runtime neutrality (hosted/local/offline)",
+      "weight": 4,
+      "kernel_target": "kernel",
+      "why": "The method must outlive model churn and vendors; adapters must be explicit and testable."
+    },
+    {
+      "id": "kernel_stack_neutral",
+      "name": "Kernel stays stack-neutral",
+      "weight": 5,
+      "kernel_target": "kernel",
+      "why": "Kernel must not depend on a specific cloud, framework, or vendor. Stack specifics belong in optional Kits."
+    },
+    {
+      "id": "design_plane_contracts",
+      "name": "Design plane as contract (brand, tokens, a11y, layout, UX)",
+      "weight": 5,
+      "kernel_target": "kernel",
+      "why": "Professional-grade UX/UI must be governed by standards-backed artefacts, not taste-by-prompt."
+    },
+    {
+      "id": "org_governance_layer",
+      "name": "Org governance layer (roles, analytics, budgets)",
+      "weight": 3,
+      "kernel_target": "kit",
+      "why": "Teams need reporting and controls; this must remain optional so the kernel stays small."
+    },
+    {
+      "id": "open_source_method",
+      "name": "Open source, community-owned method (not just a tool)",
+      "weight": 4,
+      "kernel_target": "kernel",
+      "why": "The method must be forkable, auditable, and improvable by the community."
+    }
+  ],
+  "tools": [
+    {
+      "id": "sdde_os",
+      "name": "SDDE OS (this method)",
+      "class": "method",
+      "positioning": "Deterministic intent → contracts → gates → evidence → ship (beginner-first, stack-neutral).",
+      "evidence": [
+        {
+          "kind": "book_section",
+          "ref": "Chapter 0.5 Design Plane + Chapter 0.6 Experience Plane"
+        },
+        {
+          "kind": "repo_files",
+          "ref": "tools/sdde_*_gate.py and dist/*_report.json outputs"
+        },
+        {
+          "kind": "repo_files",
+          "ref": "tools/sdde_workflow_gate.py, tools/sdde_workflow_run.py, tools/sdde_task.py, workflows/day0.json"
+        }
+      ],
+      "capabilities": {
+        "deterministic_intake": "yes",
+        "schema_lock": "yes",
+        "gates_as_contracts": "yes",
+        "evidence_outputs": "yes",
+        "workflow_as_artefacts": "yes",
+        "multi_repo_atlas": "yes",
+        "rules_scoping": "yes",
+        "provider_neutral": "yes",
+        "kernel_stack_neutral": "yes",
+        "design_plane_contracts": "yes",
+        "org_governance_layer": "partial",
+        "open_source_method": "yes"
+      }
+    },
+    {
+      "id": "zencoder_zenflow",
+      "name": "Zencoder + Zenflow",
+      "class": "orchestration_platform",
+      "positioning": "IDE-integrated agentic coding plus a task/workflow orchestration app.",
+      "evidence": [
+        {
+          "kind": "docs",
+          "ref": "docs.zencoder.ai (introduction + rules + zenflow)"
+        }
+      ],
+      "capabilities": {
+        "deterministic_intake": "no",
+        "schema_lock": "partial",
+        "gates_as_contracts": "partial",
+        "evidence_outputs": "partial",
+        "workflow_as_artefacts": "yes",
+        "multi_repo_atlas": "partial",
+        "rules_scoping": "yes",
+        "provider_neutral": "partial",
+        "kernel_stack_neutral": "unknown",
+        "design_plane_contracts": "no",
+        "org_governance_layer": "yes",
+        "open_source_method": "no"
+      }
+    },
+    {
+      "id": "github_copilot_agent",
+      "name": "GitHub Copilot (agent/workspace style)",
+      "class": "dev_platform_agent",
+      "positioning": "Agentic assistance integrated into GitHub workflows (issues/PRs).",
+      "evidence": [
+        {
+          "kind": "public_docs",
+          "ref": "GitHub Copilot documentation (agent features)"
+        }
+      ],
+      "capabilities": {
+        "deterministic_intake": "no",
+        "schema_lock": "no",
+        "gates_as_contracts": "partial",
+        "evidence_outputs": "partial",
+        "workflow_as_artefacts": "partial",
+        "multi_repo_atlas": "unknown",
+        "rules_scoping": "partial",
+        "provider_neutral": "no",
+        "kernel_stack_neutral": "unknown",
+        "design_plane_contracts": "no",
+        "org_governance_layer": "yes",
+        "open_source_method": "no"
+      }
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor (agentic editor class)",
+      "class": "agentic_editor",
+      "positioning": "AI-first editor with repo-context agents and rule systems.",
+      "evidence": [
+        {
+          "kind": "public_docs",
+          "ref": "Cursor documentation and rule conventions"
+        }
+      ],
+      "capabilities": {
+        "deterministic_intake": "no",
+        "schema_lock": "partial",
+        "gates_as_contracts": "partial",
+        "evidence_outputs": "partial",
+        "workflow_as_artefacts": "partial",
+        "multi_repo_atlas": "unknown",
+        "rules_scoping": "yes",
+        "provider_neutral": "partial",
+        "kernel_stack_neutral": "unknown",
+        "design_plane_contracts": "no",
+        "org_governance_layer": "partial",
+        "open_source_method": "no"
+      }
+    },
+    {
+      "id": "openhands",
+      "name": "OpenHands",
+      "class": "open_source_agent",
+      "positioning": "Open-source agentic development environment.",
+      "evidence": [
+        {
+          "kind": "public_repo",
+          "ref": "OpenHands GitHub repository"
+        }
+      ],
+      "capabilities": {
+        "deterministic_intake": "no",
+        "schema_lock": "no",
+        "gates_as_contracts": "partial",
+        "evidence_outputs": "partial",
+        "workflow_as_artefacts": "partial",
+        "multi_repo_atlas": "unknown",
+        "rules_scoping": "partial",
+        "provider_neutral": "partial",
+        "kernel_stack_neutral": "unknown",
+        "design_plane_contracts": "no",
+        "org_governance_layer": "no",
+        "open_source_method": "partial"
+      }
+    }
+  ]
+}

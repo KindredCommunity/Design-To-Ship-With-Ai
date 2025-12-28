@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sdde.repo_atlas.v1",
+  "title": "SDDE Repo Atlas",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "captured_at_utc",
+    "repositories"
+  ],
+  "properties": {
+    "schema": {
+      "const": "sdde.repo_atlas.v1"
+    },
+    "captured_at_utc": {
+      "type": "string"
+    },
+    "root": {
+      "type": "string"
+    },
+    "repositories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "path",
+          "kind",
+          "state_hash_sha256",
+          "captured_at_utc"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "git",
+              "dir"
+            ]
+          },
+          "captured_at_utc": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "dirty": {
+            "type": "boolean"
+          },
+          "remote_origin": {
+            "type": "string"
+          },
+          "tracked_files": {
+            "type": "integer"
+          },
+          "untracked_files": {
+            "type": "integer"
+          },
+          "modified_files": {
+            "type": "integer"
+          },
+          "file_count": {
+            "type": "integer"
+          },
+          "state_hash_sha256": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "relations": {
+      "type": "array"
+    },
+    "notes": {
+      "type": "array"
+    }
+  }
+}

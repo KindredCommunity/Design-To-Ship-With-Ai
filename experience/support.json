@@ -1,0 +1,31 @@
+{
+  "schema": "sdde.support_model.v1",
+  "version": "v1",
+  "captured_at_utc": "2025-12-25T00:00:00Z",
+  "channels": [
+    {
+      "name": "docs",
+      "availability": "24/7",
+      "target_response_time": "immediate"
+    },
+    {
+      "name": "community",
+      "availability": "async",
+      "target_response_time": "48h"
+    },
+    {
+      "name": "issues",
+      "availability": "async",
+      "target_response_time": "72h"
+    }
+  ],
+  "incident": {
+    "severity_levels": [
+      "sev1",
+      "sev2",
+      "sev3"
+    ],
+    "default_owner": "maintainer",
+    "triage_rule": "If verify fails for a fresh clone on supported baseline, treat as sev1."
+  }
+}

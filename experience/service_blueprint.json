@@ -1,0 +1,48 @@
+{
+  "schema": "sdde.service_blueprint.v1",
+  "version": "v1",
+  "captured_at_utc": "2025-12-25T00:00:00Z",
+  "steps": [
+    {
+      "stage_id": "st_intake",
+      "frontstage": [
+        "Choose from enumerated schemas (no free-text requirements)."
+      ],
+      "backstage": [
+        "Council proposes contract values; guardians validate against schemas."
+      ],
+      "support": [
+        "Docs explain each choice and trade-off."
+      ],
+      "failure_modes": [
+        "schema violation",
+        "missing required contract file"
+      ],
+      "evidence_artifacts": [
+        "contracts/manifest.json",
+        "dist/verify_report.json"
+      ]
+    },
+    {
+      "stage_id": "st_verify",
+      "frontstage": [
+        "Run one verify command; read one report."
+      ],
+      "backstage": [
+        "Verify runner executes gates; aggregates reports."
+      ],
+      "support": [
+        "Each failure includes a fix hint and file path."
+      ],
+      "failure_modes": [
+        "gate failure",
+        "interop mismatch",
+        "manifest missing file"
+      ],
+      "evidence_artifacts": [
+        "dist/verify_report.json",
+        "dist/capstones_report.json"
+      ]
+    }
+  ]
+}

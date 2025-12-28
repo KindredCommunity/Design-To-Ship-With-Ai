@@ -1,0 +1,19 @@
+{
+  "schema": "sdde.repo_atlas.v1",
+  "captured_at_utc": "2025-12-23T00:00:00Z",
+  "root": ".",
+  "repositories": [
+    {
+      "id": "root",
+      "path": ".",
+      "kind": "dir",
+      "captured_at_utc": "2025-12-23T00:00:00Z",
+      "file_count": 0,
+      "state_hash_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "relations": [],
+  "notes": [
+    "This atlas is an example seed. Refresh it with: python3 tools/sdde_repo_atlas_scan.py --root . --out atlas.json"
+  ]
+}

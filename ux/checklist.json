@@ -1,0 +1,66 @@
+{
+  "items": [
+    {
+      "evidence": "",
+      "id": "H1_visibility_of_status",
+      "status": "unreviewed",
+      "title": "Visibility of system status"
+    },
+    {
+      "evidence": "",
+      "id": "H2_match_real_world",
+      "status": "unreviewed",
+      "title": "Match between system and the real world"
+    },
+    {
+      "evidence": "",
+      "id": "H3_user_control_freedom",
+      "status": "unreviewed",
+      "title": "User control and freedom"
+    },
+    {
+      "evidence": "",
+      "id": "H4_consistency_standards",
+      "status": "unreviewed",
+      "title": "Consistency and standards"
+    },
+    {
+      "evidence": "",
+      "id": "H5_error_prevention",
+      "status": "unreviewed",
+      "title": "Error prevention"
+    },
+    {
+      "evidence": "",
+      "id": "H6_recognition_over_recall",
+      "status": "unreviewed",
+      "title": "Recognition rather than recall"
+    },
+    {
+      "evidence": "",
+      "id": "H7_flexibility_efficiency",
+      "status": "unreviewed",
+      "title": "Flexibility and efficiency of use"
+    },
+    {
+      "evidence": "",
+      "id": "H8_aesthetic_minimalist",
+      "status": "unreviewed",
+      "title": "Aesthetic and minimalist design"
+    },
+    {
+      "evidence": "",
+      "id": "H9_help_users_errors",
+      "status": "unreviewed",
+      "title": "Help users recognize, diagnose, and recover from errors"
+    },
+    {
+      "evidence": "",
+      "id": "H10_help_docs",
+      "status": "unreviewed",
+      "title": "Help and documentation"
+    }
+  ],
+  "note": "Fill this before claiming UX quality. Unreviewed items will fail the UX gate unless you pass --allow-unreviewed.",
+  "schema": "sdde.ux_checklist.v1"
+}

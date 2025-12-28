@@ -1,0 +1,39 @@
+{
+  "schema_version": "sdde.llm_shield.v1",
+  "purpose": "Constrain AI-assisted file changes to contract-allowed surfaces.",
+  "write_allowlist_prefixes": [
+    "blueprint/",
+    "contracts/",
+    "design/",
+    "ux/",
+    "interop/",
+    "docs/",
+    "library/",
+    "tools/",
+    "evidence/",
+    "analytics/",
+    "notes/",
+    "artifacts/",
+    "dist/",
+    "capstones/",
+    "sddl/"
+  ],
+  "write_denylist_prefixes": [
+    ".git/",
+    "_sdde_extracted/",
+    "_sdde_book_tools/"
+  ],
+  "deny_globs": [
+    "**/*.pem",
+    "**/*.key",
+    "**/*.p12",
+    "**/*.pfx",
+    "**/.env",
+    "**/.env.*",
+    "**/secrets*",
+    "**/*token*"
+  ],
+  "max_file_bytes": 750000,
+  "offline_mode_forbids_network": true,
+  "notes": "This file is a safety rail. Gates should treat it as mandatory policy for kernel work."
+}

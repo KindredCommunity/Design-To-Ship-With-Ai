@@ -1,0 +1,25 @@
+{
+  "schema": "sdde.experience_promise.v1",
+  "version": "v1",
+  "captured_at_utc": "2025-12-25T00:00:00Z",
+  "product": {
+    "name": "SDDE OS"
+  },
+  "service_promise": {
+    "guarantees": [
+      "Beginner intake is schema-locked (NO_FREE_TEXT_INTAKE_V1).",
+      "Every claim of capability maps to a gate that can fail.",
+      "Manifest-required printed repo artefacts cannot silently disappear.",
+      "Experience outcomes are declared as contracts (promise, journey, blueprint, metrics).",
+      "Capstones ship reviewer-facing evidence bundles (reports + artefacts)."
+    ],
+    "refusals": [
+      "No free-text requirements at the kernel boundary.",
+      "No unverifiable UX claims without declared measures and gate evidence."
+    ],
+    "non_goals": [
+      "Not a legal compliance tool.",
+      "Not an autonomous shipper without human sign-off."
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "dials": {
+    "data_sensitivity": "internal",
+    "rigor_preset": "power",
+    "risk_tolerance": -2
+  },
+  "forbids": [
+    "free_text_requirements",
+    "network_calls",
+    "in_place_legacy_modifications"
+  ],
+  "modes": {
+    "ai_mode": "offline",
+    "expert_mode": false
+  },
+  "notes": {
+    "audience": "non-specialist builder",
+    "constraints": [
+      "stdlib-only",
+      "stack-neutral kernel",
+      "additive-only overlay migration"
+    ],
+    "legacy_repo_root": "capstones/brownfield/legacy_repo"
+  },
+  "palettes": [
+    "Infrastructure/Data/Files",
+    "Automation/Agents/Workflows",
+    "Governance/Rules & Policy",
+    "Collaboration & Work",
+    "Reputation/Trust & Safety"
+  ],
+  "pattern_selections": [],
+  "policy_packs": [],
+  "project": {
+    "name": "Capstone \u2014 Brownfield Legacy Assimilation",
+    "tagline": "Assimilate an existing repository with inventory, additive overlay, and reproducible evidence."
+  },
+  "schema": "sdde.intake.v1"
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "sdde.competition.policy.v1",
+  "max_age_days": 120,
+  "matrix_path": "competition/matrix.json",
+  "countermeasures_path": "competition/countermeasures.md",
+  "landscape_path": "competition/landscape.md",
+  "allow_future_captured_at": false
+}

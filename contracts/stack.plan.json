@@ -1,0 +1,13 @@
+{
+  "schema": "sdde.stack.plan.v1",
+  "status": "undecided",
+  "framework": "undecided",
+  "database": "undecided",
+  "auth": "undecided",
+  "payments": "undecided",
+  "hosting": "undecided",
+  "constraints": {
+    "stack_neutral_kernel": true,
+    "stdlib_only_kernel": true
+  }
+}

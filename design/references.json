@@ -1,0 +1,46 @@
+{
+  "policy": {
+    "copy_assets": "forbidden",
+    "license_confidence_required": true,
+    "usage": "inspiration_only"
+  },
+  "references": [
+    {
+      "aspects": [
+        "components",
+        "content_design",
+        "accessibility"
+      ],
+      "id": "ref_001",
+      "kind": "url",
+      "license_confidence": "likely",
+      "rating_1_to_5": 5,
+      "source": "https://design-system.service.gov.uk/",
+      "tags": [
+        "clear",
+        "government_grade",
+        "accessible"
+      ],
+      "usage": "inspiration_only",
+      "captured_at_utc": "2025-12-19"
+    },
+    {
+      "aspects": [
+        "design_system_structure",
+        "component_hierarchy"
+      ],
+      "id": "ref_002",
+      "kind": "url",
+      "license_confidence": "likely",
+      "rating_1_to_5": 4,
+      "source": "https://atomicdesign.bradfrost.com/",
+      "tags": [
+        "systematic",
+        "modular"
+      ],
+      "usage": "inspiration_only",
+      "captured_at_utc": "2025-12-19"
+    }
+  ],
+  "schema": "sdde.design_references.v1"
+}

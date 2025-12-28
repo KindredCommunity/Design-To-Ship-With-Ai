@@ -1,0 +1,24 @@
+{
+  "schema": "sdde.ui_motion.v1",
+  "captured_at_utc": "2025-12-20T00:00:00Z",
+  "durations_ms": {
+    "fast": 120,
+    "normal": 200,
+    "slow": 320
+  },
+  "principles": [
+    "Motion clarifies state changes; it does not distract.",
+    "No motion required for understanding core meaning.",
+    "Avoid continuous animation for attention."
+  ],
+  "prefers_reduced_motion": {
+    "required": true,
+    "policy": "reduce_or_disable_nonessential_motion"
+  },
+  "review": {
+    "reviewed": false,
+    "reviewed_by": "",
+    "reviewed_at_utc": null,
+    "notes": "Set reviewed=true after checking reduced-motion across core flows."
+  }
+}

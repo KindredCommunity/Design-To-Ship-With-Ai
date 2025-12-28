@@ -1,0 +1,119 @@
+{
+  "schema": "sdde.capstone_interop_slice.v1",
+  "version": "v1",
+  "captured_at_utc": "2025-12-25T00:00:00Z",
+  "capstone_id": "design_ux",
+  "scenario_id": "s_design_ux_capstone",
+  "targets": [
+    {
+      "id": "web_desktop",
+      "class": "web",
+      "notes": [
+        "Primary use case: support agent triage and ticket handling on a desktop browser.",
+        "Input modalities: keyboard + mouse/trackpad."
+      ],
+      "minimums": {
+        "viewport_px": {
+          "width": 1024,
+          "height": 768
+        }
+      }
+    },
+    {
+      "id": "web_mobile",
+      "class": "web",
+      "notes": [
+        "Primary use case: customer submits a support request on a mobile browser.",
+        "Input modalities: touch + on-screen keyboard."
+      ],
+      "minimums": {
+        "viewport_px": {
+          "width": 360,
+          "height": 640
+        }
+      }
+    }
+  ],
+  "surface_map": [
+    {
+      "surface_id": "support_request",
+      "roles": [
+        "customer"
+      ],
+      "targets": [
+        "web_desktop",
+        "web_mobile"
+      ],
+      "layout_inventory_ref": "design/layout_inventory.json#support_request"
+    },
+    {
+      "surface_id": "support_queue",
+      "roles": [
+        "support_agent"
+      ],
+      "targets": [
+        "web_desktop",
+        "web_mobile"
+      ],
+      "layout_inventory_ref": "design/layout_inventory.json#support_queue"
+    },
+    {
+      "surface_id": "support_ticket",
+      "roles": [
+        "support_agent"
+      ],
+      "targets": [
+        "web_desktop",
+        "web_mobile"
+      ],
+      "layout_inventory_ref": "design/layout_inventory.json#support_ticket"
+    }
+  ],
+  "interop_rule_sources": {
+    "repository_sources_contract": {
+      "file": "interop/rule_sources.json",
+      "purpose": "Declares which external rule/instruction formats the kernel inventories and can acknowledge."
+    },
+    "repository_import_log": {
+      "file": "interop/import_log.json",
+      "purpose": "Records which discovered sources were reviewed and how they were mapped (if at all)."
+    },
+    "inventory_gate_report": {
+      "file": "dist/interop_rules_report.json",
+      "purpose": "Machine-readable inventory of discovered sources (what exists in this repo at run time)."
+    }
+  },
+  "interop_constraints": [
+    {
+      "id": "a11y_baseline",
+      "statement": "All capstone surfaces must be operable via keyboard, readable via screen reader conventions, and avoid motion that violates prefers-reduced-motion.",
+      "binds_to": [
+        "ux/checklist.json",
+        "ui/motion.json",
+        "design/tokens.json"
+      ]
+    },
+    {
+      "id": "responsive_layout",
+      "statement": "Layouts must remain usable at both target viewports without horizontal scrolling for primary content.",
+      "binds_to": [
+        "design/layout_inventory.json",
+        "design/tokens.json"
+      ]
+    },
+    {
+      "id": "copy_and_errors",
+      "statement": "Form validation errors must be specific, actionable, and surfaced near the relevant field with an additional summary region for screen readers.",
+      "binds_to": [
+        "content/voice.json",
+        "ux/checklist.json"
+      ]
+    }
+  ],
+  "reviewer_checks": [
+    "capstones/design_ux/interop_slice.json exists and is included in the design_ux ship bundle",
+    "dist/interop_rules_report.json exists and ok == true",
+    "dist/verify_report.json exists and ok == true",
+    "design/layout_inventory.json includes the capstone surfaces (support_request, support_queue, support_ticket)"
+  ]
+}

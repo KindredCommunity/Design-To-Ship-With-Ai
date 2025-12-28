@@ -1,0 +1,77 @@
+{
+  "schema": "sdde.tradeoffs.policy.v1",
+  "bank_id": "sdde.tradeoffs.core.v1",
+  "scale": {
+    "min": -5,
+    "max": 5,
+    "no_zero": true,
+    "meaning": "Negative means preference for the 'minus' anchor; positive means preference for the 'plus' anchor. Absolute value is conviction (1..5)."
+  },
+  "vectors": [
+    {
+      "id": "integrity",
+      "label": "Integrity",
+      "plus5": "Consistency (correctness first)",
+      "minus5": "Availability (serve and reconcile)"
+    },
+    {
+      "id": "velocity",
+      "label": "Velocity",
+      "plus5": "Speed (ship daily)",
+      "minus5": "Stability (ship quarterly)"
+    },
+    {
+      "id": "economics",
+      "label": "Economics",
+      "plus5": "Efficiency (scale-to-zero / pay-per-use)",
+      "minus5": "Performance (provisioned / predictable latency)"
+    },
+    {
+      "id": "ux",
+      "label": "UX",
+      "plus5": "Delight (optimistic UI / rich interactions)",
+      "minus5": "Simplicity (confirm-first / fewer moving parts)"
+    },
+    {
+      "id": "schema",
+      "label": "Schema",
+      "plus5": "Order (strict structure / explicit migrations)",
+      "minus5": "Flexibility (loose capture / evolve later)"
+    },
+    {
+      "id": "observability",
+      "label": "Observability",
+      "plus5": "Insight (high-fidelity tracing/metrics)",
+      "minus5": "Minimalism (errors-only / low overhead)"
+    },
+    {
+      "id": "ecosystem",
+      "label": "Ecosystem",
+      "plus5": "Leverage (managed services)",
+      "minus5": "Sovereignty (self-hosted / portable)"
+    }
+  ],
+  "presets": {
+    "quick": {
+      "require_resolved": false,
+      "min_samples": 3,
+      "certainty_threshold": 0.7,
+      "max_items_per_vector": 7,
+      "notes": "Play mode. You may proceed without a resolved profile; outputs are labeled assumed/experimental."
+    },
+    "power": {
+      "require_resolved": true,
+      "min_samples": 5,
+      "certainty_threshold": 0.8,
+      "max_items_per_vector": 11,
+      "notes": "Serious build. Shipping requires a resolved profile that clears thresholds."
+    },
+    "pinnacle": {
+      "require_resolved": true,
+      "min_samples": 7,
+      "certainty_threshold": 0.9,
+      "max_items_per_vector": 15,
+      "notes": "High-stakes build. Strong certainty is required before shipping."
+    }
+  }
+}

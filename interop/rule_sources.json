@@ -1,0 +1,67 @@
+{
+  "schema_version": "interop.rule_sources.v1",
+  "captured_at_utc": "2025-12-20T00:00:00Z",
+  "sources": [
+    {
+      "id": "zencoder_zen_rules",
+      "kind": "directory",
+      "paths": [
+        ".zencoder/rules"
+      ],
+      "file_globs": [
+        "**/*.md",
+        "**/*.mdc"
+      ],
+      "notes": "Repo-committed Zencoder Zen Rules; scoped via frontmatter fields such as alwaysApply/globs."
+    },
+    {
+      "id": "continue_rules",
+      "kind": "directory",
+      "paths": [
+        ".continue/rules"
+      ],
+      "file_globs": [
+        "**/*.md"
+      ],
+      "notes": "Repo-committed Continue rules."
+    },
+    {
+      "id": "continue_root_rules",
+      "kind": "file",
+      "paths": [
+        ".continuerules"
+      ],
+      "file_globs": [],
+      "notes": "Optional single-file rule format used by some Continue setups."
+    },
+    {
+      "id": "copilot_instructions",
+      "kind": "file",
+      "paths": [
+        ".github/copilot-instructions.md"
+      ],
+      "file_globs": [],
+      "notes": "Repository custom instructions for GitHub Copilot."
+    },
+    {
+      "id": "cline_rules_file",
+      "kind": "file",
+      "paths": [
+        ".clinerules"
+      ],
+      "file_globs": [],
+      "notes": "Single-file Cline rules."
+    },
+    {
+      "id": "cline_rules_dir",
+      "kind": "directory",
+      "paths": [
+        ".clinerules"
+      ],
+      "file_globs": [
+        "**/*.md"
+      ],
+      "notes": "Directory-based Cline rules."
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SDDE Deterministic Intake (Blueprint IR source)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "sdde.intake.v1"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tagline": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "modes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ai_mode": {
+          "type": "string",
+          "enum": [
+            "offline",
+            "hosted",
+            "local"
+          ]
+        },
+        "expert_mode": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "ai_mode"
+      ]
+    },
+    "palettes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Identity & Access",
+          "Communication & Social Surfaces",
+          "Content & Media",
+          "Knowledge & Learning",
+          "Search/Navigation & Discovery",
+          "Matching & Recommendation",
+          "Collaboration & Work",
+          "Commerce & Value Exchange",
+          "Governance/Rules & Policy",
+          "Reputation/Trust & Safety",
+          "Game & Incentive Mechanics",
+          "Automation/Agents/Workflows",
+          "Infrastructure/Data/Files",
+          "Connection/Integration"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Interaction Palettes selected from the canonical list."
+    },
+    "dials": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rigor_preset": {
+          "type": "string",
+          "enum": [
+            "quick",
+            "power",
+            "pinnacle"
+          ]
+        },
+        "risk_tolerance": {
+          "type": "integer",
+          "description": "Directional dial. Negative leans toward safety/constraints; positive leans toward experimentation/novelty. 0 is forbidden (no neutral).",
+          "anyOf": [
+            {"minimum": -5, "maximum": -1},
+            {"minimum": 1, "maximum": 5}
+          ],
+          "default": -1
+        },
+        "data_sensitivity": {
+          "type": "string",
+          "enum": [
+            "public",
+            "internal",
+            "confidential",
+            "restricted"
+          ]
+        }
+      },
+      "required": [
+        "rigor_preset",
+        "risk_tolerance",
+        "data_sensitivity"
+      ]
+    },
+    "policy_packs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "id",
+          "enabled"
+        ]
+      },
+      "default": []
+    },
+    "pattern_selections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "pattern_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "params": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "pattern_id",
+          "enabled"
+        ]
+      },
+      "default": []
+    },
+    "forbids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "collect_payment_cards",
+          "store_passwords",
+          "ship_without_gates",
+          "ungoverned_ai_changes"
+        ]
+      },
+      "uniqueItems": true,
+      "default": []
+    },
+    "notes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "non_normative": {
+          "type": "string",
+          "description": "Optional prose notes. Never compiled into requirements in beginner mode."
+        }
+      },
+      "default": {}
+    }
+  },
+  "required": [
+    "schema",
+    "project",
+    "modes",
+    "palettes",
+    "dials"
+  ]
+}

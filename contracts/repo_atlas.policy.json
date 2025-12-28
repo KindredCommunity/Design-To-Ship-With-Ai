@@ -1,0 +1,22 @@
+{
+  "schema": "sdde.repo_atlas.policy.v1",
+  "max_age_days": 7,
+  "atlas_path": "atlas.json",
+  "allow_autoscan": true,
+  "scan": {
+    "prefer_git": true,
+    "include_untracked": false,
+    "ignore_path_prefixes": [
+      ".git/",
+      ".sdde/",
+      "__pycache__/",
+      ".venv/",
+      "dist/",
+      "_sdde_extracted/",
+      "node_modules/"
+    ],
+    "max_file_bytes": 5242880,
+    "max_files": 25000
+  },
+  "extra_repo_roots": []
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SDDE Tradeoff Vectors (Resolved Profile)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "captured_at_utc",
+    "policy_ref",
+    "vectors"
+  ],
+  "properties": {
+    "schema": {
+      "const": "sdde.tradeoffs.resolved.v1"
+    },
+    "captured_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "policy_ref": {
+      "type": "string"
+    },
+    "vectors": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "score",
+          "p_plus",
+          "certainty",
+          "samples"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "integrity",
+              "velocity",
+              "economics",
+              "ux",
+              "schema",
+              "observability",
+              "ecosystem"
+            ]
+          },
+          "score": {
+            "type": "integer",
+            "anyOf": [
+              {
+                "minimum": 1,
+                "maximum": 5
+              },
+              {
+                "minimum": -5,
+                "maximum": -1
+              }
+            ]
+          },
+          "p_plus": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "certainty": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "samples": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  }
+}

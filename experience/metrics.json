@@ -1,0 +1,46 @@
+{
+  "schema": "sdde.experience_metrics.v1",
+  "version": "v1",
+  "captured_at_utc": "2025-12-25T00:00:00Z",
+  "north_star": {
+    "id": "ns_golden_path",
+    "label": "Golden Path runs to completion",
+    "target": ">= 1 per reader"
+  },
+  "heart": {
+    "happiness": {
+      "signal": "reader_nps",
+      "target": ">= 40"
+    },
+    "engagement": {
+      "signal": "weekly_active_builders",
+      "target": "increasing"
+    },
+    "adoption": {
+      "signal": "successful_golden_path_runs",
+      "target": ">= 1"
+    },
+    "retention": {
+      "signal": "repeat_project_runs",
+      "target": ">= 1 within 30 days"
+    },
+    "task_success": {
+      "signal": "required_gates_pass_rate",
+      "target": ">= 0.9"
+    }
+  },
+  "guardrails": [
+    {
+      "signal": "verify_runtime_seconds",
+      "target": "<= 120"
+    },
+    {
+      "signal": "manifest_missing_files",
+      "target": "== 0"
+    },
+    {
+      "signal": "capstone_design_ux_bundle_created",
+      "target": "== true"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "sdde.pattern.v1",
+  "id": "auth-v1",
+  "name": "Auth Slice v1 (stack-neutral)",
+  "palettes": [
+    "Identity & Access",
+    "Reputation/Trust & Safety"
+  ],
+  "intent": "Minimal authentication posture without forcing a specific provider.",
+  "constraints": [
+    "Do not store plaintext passwords.",
+    "Prefer least-privilege and explicit roles.",
+    "All auth changes land behind gates and evidence."
+  ],
+  "deliverables": [
+    "docs/auth_flow.md",
+    "ux/auth_states.json"
+  ],
+  "gates": [
+    "sdde_verify",
+    "security_review"
+  ]
+}

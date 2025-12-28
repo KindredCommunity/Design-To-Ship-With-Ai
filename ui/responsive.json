@@ -1,0 +1,30 @@
+{
+  "schema": "sdde.ui_responsive.v1",
+  "captured_at_utc": "2025-12-20T00:00:00Z",
+  "breakpoints_px": [
+    360,
+    768,
+    1024,
+    1280
+  ],
+  "touch_target_min_px": 44,
+  "typography": {
+    "min_body_font_px": 16,
+    "max_line_length_chars": 90
+  },
+  "layout_rules": [
+    "Primary navigation remains reachable at all breakpoints.",
+    "No horizontal scrolling on core pages at 360px width.",
+    "Cards stack vertically below 768px unless explicitly justified."
+  ],
+  "overflow_policy": [
+    "Truncate with ellipsis only when meaning is preserved.",
+    "Prefer wrapping for user-generated content."
+  ],
+  "review": {
+    "reviewed": false,
+    "reviewed_by": "",
+    "reviewed_at_utc": null,
+    "notes": "Set reviewed=true after validating with real data (long titles, long names, translations)."
+  }
+}
